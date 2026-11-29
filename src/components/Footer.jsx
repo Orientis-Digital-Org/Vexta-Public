@@ -19,7 +19,7 @@ export default function Footer() {
           </div>
           <div className="font-mono text-[11px] md:text-xs text-[#94a3b8] tracking-widest uppercase font-medium flex items-center gap-2">
             <span className="text-[#39ff14]">[OK]</span>
-            <span>ED25519 &amp; X25519 E2EE VERIFIED // TACLOBAN REGIONAL HQ</span>
+            <span>ED25519 + X25519 + ML-KEM-768 E2EE // TACLOBAN REGIONAL HQ</span>
           </div>
         </div>
 
@@ -89,7 +89,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <i className="fa-solid fa-repeat text-[#22c55e] text-xs"></i>
-                <span>Ephemeral X25519 + HKDF-SHA256</span>
+                <span>X25519 + ML-KEM-768 Hybrid PQ</span>
               </div>
               <div className="flex items-center gap-2">
                 <i className="fa-solid fa-lock text-[#4ade80] text-xs"></i>

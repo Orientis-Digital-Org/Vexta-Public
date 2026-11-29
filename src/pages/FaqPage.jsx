@@ -43,7 +43,7 @@ export default function FaqPage() {
       category: 'security',
       question: 'How does per-message encryption work in Vexta?',
       answer:
-        'Instead of reusing a single static key for all your messages, Vexta generates a fresh ephemeral X25519 key pair and derives a unique HKDF-SHA256 + AES-256-GCM key for every direct message you send, paired with periodic X25519 key rotation. For group chats, Vexta uses authenticated Sender Keys distributed over sealed direct channels.'
+        'Instead of reusing a single static key for all your messages, Vexta combines a fresh ephemeral X25519 key pair with post-quantum ML-KEM-768 (FIPS 203) and derives a unique HKDF-SHA256 + AES-256-GCM key for every direct message you send, paired with periodic key rotation. For group chats, Vexta uses authenticated Sender Keys distributed over sealed direct channels.'
     },
     {
       id: 6,
@@ -64,7 +64,7 @@ export default function FaqPage() {
       category: 'features',
       question: 'Where are my conversations and contact lists stored?',
       answer:
-        'All your chat logs and contact lists live strictly on your physical device hardware inside an embedded SQLite vault encrypted with Argon2id and AES-256-GCM. There are zero remote cloud backups holding your data.'
+        'All your chat logs and contact lists live strictly on your physical device hardware inside a full-disk-encrypted SQLite vault (sqlite3mc ChaCha20-Poly1305) with per-field AES-256-GCM sealing, derived from your master password via Argon2id. There are zero remote cloud backups holding your data.'
     },
     {
       id: 9,

@@ -309,7 +309,7 @@ export default function DocsPage() {
                   <i className="fa-solid fa-key text-[#39ff14]"></i> Identity &amp; Key Agreement
                 </h3>
                 <span className="text-xs font-mono bg-[#081a10] text-[#39ff14] px-2.5 py-1 rounded-[2px] border border-[#1b3d22]">
-                  Ed25519 + X25519
+                  Ed25519 + X25519 + ML-KEM-768
                 </span>
               </div>
               <p className="text-xs md:text-sm text-[#94a3b8]">
@@ -317,7 +317,7 @@ export default function DocsPage() {
               </p>
               <ul className="list-disc list-inside text-xs md:text-sm text-[#cbd5e1] space-y-2">
                 <li><strong className="text-[#f8fafc]">Ed25519 Signatures (RFC 8032):</strong> Used for device identity and authenticating direct message frames to eliminate sender impersonation.</li>
-                <li><strong className="text-[#f8fafc]">X25519 Ephemeral Key Agreement (RFC 7748):</strong> Each message payload is sealed under freshly derived ephemeral shared keys.</li>
+                <li><strong className="text-[#f8fafc]">Post-Quantum Hybrid Key Agreement (X25519 + ML-KEM-768 / FIPS 203):</strong> Each message combines ephemeral X25519 ECDH and ML-KEM-768 encapsulation via HKDF-SHA256, protecting against both classical and quantum harvest-now-decrypt-later attacks.</li>
                 <li><strong className="text-[#f8fafc]">AES-256-GCM Authenticated Encryption:</strong> Every message envelope is sealed with AES-256-GCM using unique 96-bit nonces, ensuring both confidentiality and tamper protection.</li>
               </ul>
             </div>
@@ -329,16 +329,16 @@ export default function DocsPage() {
                   <i className="fa-solid fa-database text-[#39ff14]"></i> Bedrock Local Storage Engine
                 </h3>
                 <span className="text-xs font-mono bg-[#081a10] text-[#39ff14] px-2.5 py-1 rounded-[2px] border border-[#1b3d22]">
-                  Embedded SQLite + IndexedDB
+                  Encrypted SQLite (sqlite3mc) + IndexedDB
                 </span>
               </div>
               <p className="text-xs md:text-sm text-[#94a3b8]">
                 Where your data lives and how it is secured:
               </p>
               <ul className="list-disc list-inside text-xs md:text-sm text-[#cbd5e1] space-y-2">
-                <li><strong className="text-[#f8fafc]">Local-First Database:</strong> Chats, contact rosters, and credentials are stored inside an embedded native SQLite database (<code className="text-[#4ade80] font-mono">account_&lt;user&gt;.db</code>) on your local filesystem.</li>
-                <li><strong className="text-[#f8fafc]">Argon2id Key Derivation (RFC 9106):</strong> Your master passcode derives a vault key using memory-hard Argon2id (64MB RAM parameters), protecting against brute-force and GPU dictionary attacks.</li>
-                <li><strong className="text-[#f8fafc]">Zero Plaintext on Disk:</strong> Sensitive vault records are encrypted at rest with AES-256-GCM before writing to storage.</li>
+                <li><strong className="text-[#f8fafc]">Encrypted Local-First Database:</strong> Chats, contact rosters, and metadata live inside an encrypted native SQLite database (<code className="text-[#4ade80] font-mono">account_&lt;user&gt;.db</code>) powered by <code className="text-[#4ade80] font-mono">sqlite3mc</code> (ChaCha20-Poly1305) with <code className="text-[#4ade80] font-mono">secure_delete = ON</code>.</li>
+                <li><strong className="text-[#f8fafc]">Argon2id Key Derivation (RFC 9106):</strong> Your master passcode derives separate vault and database keys using memory-hard Argon2id (64MB RAM parameters) and HKDF-SHA256, protecting against brute-force and GPU dictionary attacks.</li>
+                <li><strong className="text-[#f8fafc]">Defense-in-Depth Field Sealing:</strong> Sensitive vault records are additionally encrypted per-field with AES-256-GCM and row-bound AAD before writing to storage.</li>
               </ul>
             </div>
 

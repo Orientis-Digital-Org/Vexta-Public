@@ -9,7 +9,7 @@ const PHRASES = [
   'Sovereign End-to-End Encrypted Messenger',
   'Native Desktop & Android Mobile Applications',
   'Ed25519 Elliptic Curve Identity Authentication',
-  'Ephemeral X25519 + HKDF-SHA256 Key Exchange',
+  'Ephemeral X25519 + ML-KEM-768 Post-Quantum Hybrid',
   'Blind Envelope Routing Protocol (Zero Plaintext Retention)',
   'Multi-Device Cryptographic Sync Engine',
   'Binary Protobuf WebSocket Framing',
@@ -137,7 +137,7 @@ export default function HomePage() {
           <span className="status-pulse"></span>
           <span className="text-[#f8fafc] font-semibold">VEXTA SOVEREIGN SYSTEM</span>
           <span className="text-[#1b3d22]">|</span>
-          <span className="text-[#94a3b8] hidden sm:inline">ZERO SERVER PLAINTEXT // ED25519 &amp; X25519 E2EE</span>
+          <span className="text-[#94a3b8] hidden sm:inline">ZERO SERVER PLAINTEXT // X25519 + ML-KEM-768 E2EE</span>
           <span className="text-[#39ff14] font-bold">[ONLINE]</span>
         </div>
 
@@ -158,7 +158,7 @@ export default function HomePage() {
         {/* Hero Paragraph */}
         <p className="text-sm md:text-base text-[#94a3b8] leading-relaxed max-w-2xl font-sans">
           Vexta is the sovereign, end-to-end encrypted messaging app engineered by Orientis Digital.
-          Every conversation is protected by <strong className="text-[#f8fafc]">Ed25519 identity keypairs</strong> and <strong className="text-[#39ff14]">ephemeral X25519 + AES-256-GCM encryption</strong> with zero server plaintext storage.
+          Every conversation is protected by <strong className="text-[#f8fafc]">Ed25519 identity keypairs</strong> and <strong className="text-[#39ff14]">post-quantum hybrid X25519 + ML-KEM-768 + AES-256-GCM encryption</strong> with zero server plaintext storage.
         </p>
 
         {/* Primary Smart CTA Action Bar */}
@@ -312,10 +312,10 @@ export default function HomePage() {
           <BentoCard span="col-span-1" brackets={true} className="p-5 gap-2.5 border-[#1e2e4a] hover:border-[#22c55e] transition-colors bg-[#0c1322]">
             <div className="flex items-center gap-2 text-[#4ade80] font-mono text-xs font-semibold uppercase tracking-wider">
               <i className="fa-solid fa-repeat text-sm"></i>
-              <span>Ephemeral X25519 E2EE</span>
+              <span>Post-Quantum Hybrid E2EE</span>
             </div>
             <p className="text-xs text-[#94a3b8] leading-relaxed font-sans">
-              Fresh ephemeral X25519 Diffie-Hellman + HKDF-SHA256 keys seal every message with AES-256-GCM and periodic identity DH key rotation.
+              Ephemeral X25519 + ML-KEM-768 (FIPS 203) + HKDF-SHA256 keys seal every message with AES-256-GCM and periodic key rotation.
             </p>
           </BentoCard>
 

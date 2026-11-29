@@ -78,7 +78,7 @@ export default function PrivacyPage() {
             Because privacy is engineered into our cryptographic protocols, our data footprint is zero by default:
           </p>
           <ul className="list-disc pl-5 space-y-2 text-[#cbd5e1]">
-            <li><strong className="text-[#f8fafc]">Message Payloads &amp; Media:</strong> Encrypted client-side using ephemeral X25519 key agreement, HKDF-SHA256, and AES-256-GCM (with Sender Keys for groups). Decryption keys are stored strictly in your local device vault protected by Argon2id. We never possess your private keys.</li>
+            <li><strong className="text-[#f8fafc]">Message Payloads &amp; Media:</strong> Encrypted client-side using post-quantum hybrid X25519 + ML-KEM-768 key agreement, HKDF-SHA256, and AES-256-GCM (with Sender Keys for groups). Decryption keys and local SQLite vaults are protected by Argon2id and sqlite3mc full-database encryption. We never possess your private keys.</li>
             <li><strong className="text-[#f8fafc]">Relay Routing &amp; Offline Queue:</strong> Relay nodes store only your pseudonymous handle, public keys, registered device identifiers, and sealed offline envelopes (queued per offline device until delivered and purged). No plaintext message bodies are ever readable or logged.</li>
             <li><strong className="text-[#f8fafc]">Website &amp; Download Traffic:</strong> When accessing the public portal or downloading APK/binary releases, standard network edge requests (IP address and user agent) are handled temporarily for DDoS protection and cached delivery without behavioral profiling.</li>
           </ul>
