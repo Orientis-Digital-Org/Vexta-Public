@@ -15,7 +15,7 @@ export default function TermsPage() {
         <SectionHeader
           tag="REGULATORY COMPLIANCE"
           title="Vexta Terms of Service"
-          description="Master terms of use, peer-to-peer relay acceptable use policy, and MIT open-source license agreement for Vexta."
+          description="Master terms of use, blind relay acceptable use policy, and AGPL-3.0 open-source client license terms for Vexta."
         />
         <div className="font-mono text-xs text-[#94a3b8] tracking-wider uppercase pt-1">
           // EFFECTIVE: SEPTEMBER 2026 // ORIENTIS DIGITAL
@@ -32,7 +32,7 @@ export default function TermsPage() {
             Decentralized Cryptographic Custody
           </h3>
           <p className="text-[#94a3b8] leading-relaxed">
-            Vexta is an end-to-end encrypted sovereign messenger. Your identity key pairs and chat vaults are stored strictly on your local hardware. If you lose your passcode, <strong className="text-[#f8fafc]">your vault cannot be restored by anyone</strong>. Orientis Digital maintains zero backdoors.
+            Vexta is an end-to-end encrypted sovereign messenger. Your identity key pairs and chat vaults are stored strictly on your local hardware. If you lose both your passcode and your 32-character recovery code, <strong className="text-[#f8fafc]">your vault cannot be restored by anyone</strong>. Orientis Digital maintains zero backdoors.
           </p>
         </div>
       </BentoCard>
@@ -65,13 +65,13 @@ export default function TermsPage() {
 
         <section className="space-y-3 border-t border-[#1e2e4a] pt-6">
           <h2 className="font-mono text-sm font-semibold text-[#4ade80] uppercase tracking-wider flex items-center gap-2">
-            <span>//</span> 3. OPEN-SOURCE MIT LICENSE
+            <span>//</span> 3. CLIENT OPEN-SOURCE LICENSE (AGPL-3.0)
           </h2>
           <p>
-            The Vexta client codebase is published under the permissive MIT License. You may inspect, fork, compile, and distribute copies, subject to including the original copyright and permission notices.
+            The Vexta client codebase is published under the GNU Affero General Public License v3 (AGPL-3.0), while the Vexta relay bridge server remains proprietary software of Orientis Digital. You may inspect, fork, compile, and distribute client copies under the terms of AGPL-3.0.
           </p>
           <div className="p-4 rounded-[2px] bg-[#08101d] border border-[#1e2e4a] font-mono text-xs text-[#94a3b8] leading-relaxed">
-            THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+            THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo; WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
           </div>
         </section>
 
@@ -80,7 +80,7 @@ export default function TermsPage() {
             <span>//</span> 4. TRADEMARKS &amp; BRANDING
           </h2>
           <p>
-            While the source code is MIT licensed, the name &ldquo;Vexta&rdquo;, the Vexta logo mark, and associated Orientis Digital branding are protected intellectual property. Third-party forks or commercial distributions must use distinct project names and iconography.
+            While the client source code is AGPL-3.0 licensed, the name &ldquo;Vexta&rdquo;, the Vexta logo mark, and associated Orientis Digital branding are protected intellectual property. Third-party forks or commercial distributions must use distinct project names and iconography.
           </p>
         </section>
 

@@ -15,7 +15,7 @@ export default function FaqPage() {
       category: 'general',
       question: 'What is Vexta and how does it protect my privacy?',
       answer:
-        'Vexta is a free, sovereign messaging application for Windows, Linux, and Android. It protects your privacy by eliminating user databases, phone numbers, and cloud storage entirely. Your conversations are sealed with a new unique cryptographic lock for every single message, meaning only your intended recipient can ever read what you send.'
+        'Vexta is a free, sovereign messaging application for Windows, Linux, and Android. It protects your privacy by eliminating phone numbers, email addresses, and plaintext cloud storage. Your conversations are sealed client-side with ephemeral X25519 key exchange and AES-256-GCM for every single message, meaning only your intended recipient can ever read what you send.'
     },
     {
       id: 2,
@@ -36,14 +36,14 @@ export default function FaqPage() {
       category: 'security',
       question: 'Can the server operators or developers read my messages?',
       answer:
-        'Never. Messages are locked directly on your device before they leave your hardware. The server acts like a blind postal worker: it receives a sealed, tamper-proof envelope, passes it to the recipient, and immediately deletes it from memory. The server has zero access to encryption keys.'
+        'Never. Messages are locked directly on your device before they leave your hardware. The server acts like a blind postal worker: it routes sealed, tamper-proof envelopes to online devices (or temporarily holds sealed envelopes per offline device until drained) and immediately deletes them once delivered. The server has zero access to encryption keys.'
     },
     {
       id: 5,
       category: 'security',
-      question: 'What is the "Double Ratchet" and why does it matter?',
+      question: 'How does per-message encryption work in Vexta?',
       answer:
-        'Instead of using a single password or key for all your messages, Vexta uses a Double Ratchet mechanism that creates a fresh mathematical padlock for each sentence you send. Once a message is opened, its key is permanently destroyed. Even if someone physically examined your device in the future, past messages cannot be unlocked.'
+        'Instead of reusing a single static key for all your messages, Vexta generates a fresh ephemeral X25519 key pair and derives a unique HKDF-SHA256 + AES-256-GCM key for every direct message you send, paired with periodic X25519 key rotation. For group chats, Vexta uses authenticated Sender Keys distributed over sealed direct channels.'
     },
     {
       id: 6,
@@ -74,18 +74,18 @@ export default function FaqPage() {
         'Yes! Voice and video calling, encrypted file/media sharing, voice snippets, and LoRa/Meshtastic off-grid radio networking (allowing communication with zero internet or cell service) are in active development on our engineering roadmap.'
     },
     {
-      id: 9,
+      id: 10,
       category: 'security',
       question: 'What happens if I forget my device vault passcode?',
       answer:
-        'Because Vexta is built with true zero-knowledge privacy, no master backdoor exists. If you lose your passcode, your local vault cannot be recovered by anyone. We strongly recommend remembering your passcode or keeping an offline backup of your vault.'
+        'Because Vexta is built with true zero-knowledge privacy, no master backdoor exists. If you saved your 32-character recovery code, you can reset your Master Password locally; otherwise, your local vault cannot be restored by anyone. We strongly recommend keeping your recovery code or an encrypted .vxvault backup offline.'
     },
     {
-      id: 10,
+      id: 11,
       category: 'general',
       question: 'Is Vexta free? How is it funded?',
       answer:
-        'Vexta is 100% free and open-source. There are no advertisements, no tracking beacons, no investor surveillance mandates, and no paid tiers. It is engineered by Orientis Digital as an independent initiative dedicated to digital sovereignty.'
+        'Vexta is 100% free, with an AGPL-3.0 open-source client. There are no advertisements, no tracking beacons, no investor surveillance mandates, and no paid tiers. It is engineered by Orientis Digital as an independent initiative dedicated to digital sovereignty.'
     }
   ];
 

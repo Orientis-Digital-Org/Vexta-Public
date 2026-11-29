@@ -28,9 +28,9 @@ export default function PrivacyPage() {
           <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14]">
             <i className="fa-solid fa-user-slash text-base"></i>
           </div>
-          <h3 className="font-mono text-xs font-semibold text-[#f8fafc] uppercase tracking-wider">Zero Account Identity</h3>
+          <h3 className="font-mono text-xs font-semibold text-[#f8fafc] uppercase tracking-wider">Zero Personal Identity</h3>
           <p className="font-sans text-xs text-[#94a3b8] leading-relaxed">
-            Vexta eliminates user accounts entirely. No phone number, email address, or government identity is ever requested, stored, or verified.
+            Vexta requires zero personal credentials. No phone number, email address, or government identity is ever requested, stored, or verified.
           </p>
         </BentoCard>
 
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
           </div>
           <h3 className="font-mono text-xs font-semibold text-[#f8fafc] uppercase tracking-wider">Blind Ephemeral Relays</h3>
           <p className="font-sans text-xs text-[#94a3b8] leading-relaxed">
-            Network relay nodes route cryptographically sealed ciphertext packets and immediately purge them from memory once delivered.
+            Network relay nodes route cryptographically sealed ciphertext packets in RAM for online peers and purge queued offline envelopes as soon as each device drains them.
           </p>
         </BentoCard>
 
@@ -78,8 +78,8 @@ export default function PrivacyPage() {
             Because privacy is engineered into our cryptographic protocols, our data footprint is zero by default:
           </p>
           <ul className="list-disc pl-5 space-y-2 text-[#cbd5e1]">
-            <li><strong className="text-[#f8fafc]">Message Payloads &amp; Media:</strong> Encrypted client-side using X25519 Double Ratchet and AES-256-GCM. Decryption keys are stored strictly in your local device vault protected by Argon2id. We never possess your private keys.</li>
-            <li><strong className="text-[#f8fafc]">Relay Telemetry:</strong> Ephemeral network packets contain only blind routing descriptors. No sender or recipient identities, message bodies, or call streams are logged to disk.</li>
+            <li><strong className="text-[#f8fafc]">Message Payloads &amp; Media:</strong> Encrypted client-side using ephemeral X25519 key agreement, HKDF-SHA256, and AES-256-GCM (with Sender Keys for groups). Decryption keys are stored strictly in your local device vault protected by Argon2id. We never possess your private keys.</li>
+            <li><strong className="text-[#f8fafc]">Relay Routing &amp; Offline Queue:</strong> Relay nodes store only your pseudonymous handle, public keys, registered device identifiers, and sealed offline envelopes (queued per offline device until delivered and purged). No plaintext message bodies are ever readable or logged.</li>
             <li><strong className="text-[#f8fafc]">Website &amp; Download Traffic:</strong> When accessing the public portal or downloading APK/binary releases, standard network edge requests (IP address and user agent) are handled temporarily for DDoS protection and cached delivery without behavioral profiling.</li>
           </ul>
         </section>

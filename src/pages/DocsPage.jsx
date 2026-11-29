@@ -159,7 +159,7 @@ export default function DocsPage() {
                 </div>
               </div>
               <div className="p-3 bg-[#081a10] border-l-2 border-[#22c55e] rounded-[2px] text-xs text-[#94a3b8]">
-                <strong className="text-[#f8fafc] font-mono">// IMPORTANT NOTE:</strong> Because there are no backdoors or password-reset emails, make sure you remember your passcode.
+                <strong className="text-[#f8fafc] font-mono">// IMPORTANT NOTE:</strong> Because there are no backdoors or password-reset emails, save your 32-character recovery code and remember your passcode.
               </div>
             </div>
 
@@ -357,7 +357,7 @@ export default function DocsPage() {
               </p>
               <CopyPill label="Default WebSocket Relay Gateway" text="wss://vexta-api.orientis.digital/ws/chat/" />
               <ul className="list-disc list-inside text-xs md:text-sm text-[#cbd5e1] space-y-2 mt-2">
-                <li><strong className="text-[#f8fafc]">Volatile RAM Buffering:</strong> The relay only sees blind envelope hashes. Envelopes reside strictly in volatile RAM memory and are permanently wiped once delivered.</li>
+                <li><strong className="text-[#f8fafc]">Blind RAM Routing &amp; Per-Device Offline Queue:</strong> Online messages are routed in volatile RAM using blind target hashes. For offline devices, sealed envelopes are temporarily queued per device in SQLite with TTL/cap limits and deleted immediately once drained.</li>
                 <li><strong className="text-[#f8fafc]">Trust-On-First-Use (TOFU) Pinning:</strong> The client verifies the bridge server's Ed25519 signature to protect against man-in-the-middle attacks.</li>
                 <li><strong className="text-[#f8fafc]">Anti-Replay Ledger:</strong> Inbound messages carry signed identifiers claimed in a local ledger to prevent replay attacks by malicious network relays.</li>
               </ul>

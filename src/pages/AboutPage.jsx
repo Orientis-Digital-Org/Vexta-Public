@@ -24,7 +24,7 @@ export default function AboutPage() {
       problemTitle: 'Metadata Harvesting & Ad Profiling',
       problemDesc: 'Tech corporations track who you message, what time you talk, your location, and how often you connect, packaging your social circle into an advertising profile.',
       solutionTitle: 'Blind Envelope Delivery',
-      solutionDesc: 'Vexta relay servers work like blind postal couriers. They pass sealed digital envelopes from one device to another and immediately erase them from volatile memory.'
+      solutionDesc: 'Vexta relay servers work like blind postal couriers. They route sealed digital envelopes in memory to online devices and purge queued offline envelopes as soon as each device receives them.'
     },
     {
       icon: 'fa-solid fa-user-slash',

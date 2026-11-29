@@ -19,7 +19,7 @@ export default function Footer() {
           </div>
           <div className="font-mono text-[11px] md:text-xs text-[#94a3b8] tracking-widest uppercase font-medium flex items-center gap-2">
             <span className="text-[#39ff14]">[OK]</span>
-            <span>ED25519 &amp; DOUBLE RATCHET VERIFIED // TACLOBAN REGIONAL HQ</span>
+            <span>ED25519 &amp; X25519 E2EE VERIFIED // TACLOBAN REGIONAL HQ</span>
           </div>
         </div>
 
@@ -45,7 +45,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-xs md:text-sm text-[#94a3b8] border-l-2 border-[#1b3d22] pl-3.5 leading-relaxed font-sans max-w-sm">
-              Vexta is a sovereign, peer-to-peer, end-to-end encrypted messaging application for Windows, Linux, and Android. Private keys, chat histories, and ratchet states remain exclusively on your local hardware.
+              Vexta is a sovereign, end-to-end encrypted messaging application for Windows, Linux, and Android. Private keys and chat histories remain exclusively on your local hardware.
             </p>
             <div className="font-mono text-[11px] sm:text-[12px] text-[#4ade80] flex items-center gap-1.5">
               <span>LOC:</span>
@@ -89,7 +89,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <i className="fa-solid fa-repeat text-[#22c55e] text-xs"></i>
-                <span>X25519 Double Ratchet (PFS/PCS)</span>
+                <span>Ephemeral X25519 + HKDF-SHA256</span>
               </div>
               <div className="flex items-center gap-2">
                 <i className="fa-solid fa-lock text-[#4ade80] text-xs"></i>
@@ -101,7 +101,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2 text-[#39ff14]">
                 <i className="fa-solid fa-network-wired text-xs"></i>
-                <span>Direct Peer-to-Peer Relay</span>
+                <span>Zero-Knowledge Blind Relay</span>
               </div>
             </div>
           </div>

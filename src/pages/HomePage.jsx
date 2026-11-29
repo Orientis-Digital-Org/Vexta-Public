@@ -9,10 +9,10 @@ const PHRASES = [
   'Sovereign End-to-End Encrypted Messenger',
   'Native Desktop & Android Mobile Applications',
   'Ed25519 Elliptic Curve Identity Authentication',
-  'Signal-Grade Double Ratchet Protocol (PFS & PCS)',
-  'Blind Envelope Routing Protocol (Zero Metadata Retention)',
+  'Ephemeral X25519 + HKDF-SHA256 Key Exchange',
+  'Blind Envelope Routing Protocol (Zero Plaintext Retention)',
   'Multi-Device Cryptographic Sync Engine',
-  'Binary MessagePack WebSocket Framing',
+  'Binary Protobuf WebSocket Framing',
   'Client-Side AES-256-GCM Payload Encryption',
   'Engineered by Orientis Digital'
 ];
@@ -73,29 +73,29 @@ export default function HomePage() {
   const steps = [
     {
       id: 1,
-      title: '1. Local Encryption & Ratchet (Alice)',
+      title: '1. Local Encryption & Ephemeral Key (Alice)',
       node: 'alice',
-      actionBadge: 'X25519 + DOUBLE RATCHET + AES-256-GCM',
+      actionBadge: 'X25519 + HKDF-SHA256 + AES-256-GCM',
       badgeVariant: 'neon',
-      description: 'Alice types "Hello Bob!". The client uses the X25519 Diffie-Hellman ratchet to derive a fresh ephemeral message key, seals the payload with AES-256-GCM, and steps the ratchet chain for Perfect Forward Secrecy.',
+      description: 'Alice types "Hello Bob!". The client generates a fresh ephemeral X25519 key pair, derives a unique message key via HKDF-SHA256, seals the payload with AES-256-GCM, and signs the envelope with Ed25519.',
       status: 'Payload sealed on local hardware before socket transmission.'
     },
     {
       id: 2,
       title: '2. Blind Relay Routing (Server)',
       node: 'relay',
-      actionBadge: 'ZERO-KNOWLEDGE RAM BUFFER',
+      actionBadge: 'ZERO-KNOWLEDGE BLIND RELAY',
       badgeVariant: 'green',
-      description: 'The relay inspects only the recipient target hash SHA-256(BobPubKey). The encrypted envelope is buffered strictly in volatile RAM memory with zero disk persistence and zero logging.',
-      status: 'Relay is completely blind to message plaintext and ratchet states.'
+      description: 'The relay routes the sealed Protobuf envelope in memory to Bob\'s online devices (or queues it per offline device until drained) with zero plaintext inspection or message logging.',
+      status: 'Relay is completely blind to message plaintext and session keys.'
     },
     {
       id: 3,
-      title: '3. Local Decryption & Ratchet (Bob)',
+      title: '3. Local Verification & Decryption (Bob)',
       node: 'bob',
-      actionBadge: 'DOUBLE RATCHET ADVANCED',
+      actionBadge: 'VERIFIED & DECRYPTED',
       badgeVariant: 'neon',
-      description: 'Bob authenticates with his Ed25519 signed challenge. The server relays the blind envelope to Bob\'s socket. Bob steps his DH ratchet, derives the matching session key, and decrypts the plaintext.',
+      description: 'Bob authenticates with his Ed25519 signed challenge. The server relays the blind envelope to Bob\'s socket. Bob verifies Alice\'s Ed25519 signature, derives the matching HKDF session key, and decrypts the plaintext.',
       status: 'Decryption succeeded on recipient device.'
     }
   ];
@@ -137,7 +137,7 @@ export default function HomePage() {
           <span className="status-pulse"></span>
           <span className="text-[#f8fafc] font-semibold">VEXTA SOVEREIGN SYSTEM</span>
           <span className="text-[#1b3d22]">|</span>
-          <span className="text-[#94a3b8] hidden sm:inline">ZERO SERVER LOGS // ED25519 &amp; DOUBLE RATCHET</span>
+          <span className="text-[#94a3b8] hidden sm:inline">ZERO SERVER PLAINTEXT // ED25519 &amp; X25519 E2EE</span>
           <span className="text-[#39ff14] font-bold">[ONLINE]</span>
         </div>
 
@@ -157,8 +157,8 @@ export default function HomePage() {
 
         {/* Hero Paragraph */}
         <p className="text-sm md:text-base text-[#94a3b8] leading-relaxed max-w-2xl font-sans">
-          Vexta is the sovereign, peer-to-peer encrypted messaging app engineered by Orientis Digital.
-          Every conversation is protected by <strong className="text-[#f8fafc]">Ed25519 identity keypairs</strong> and the <strong className="text-[#39ff14]">Signal-grade Double Ratchet protocol</strong> with zero server plaintext storage.
+          Vexta is the sovereign, end-to-end encrypted messaging app engineered by Orientis Digital.
+          Every conversation is protected by <strong className="text-[#f8fafc]">Ed25519 identity keypairs</strong> and <strong className="text-[#39ff14]">ephemeral X25519 + AES-256-GCM encryption</strong> with zero server plaintext storage.
         </p>
 
         {/* Primary Smart CTA Action Bar */}
@@ -213,7 +213,7 @@ export default function HomePage() {
               <div className="flex items-center gap-3 font-mono text-xs text-[#4ade80] font-semibold uppercase tracking-widest">
                 <span className="flex items-center gap-1.5">
                   <span className="status-pulse"></span>
-                  <span>DOUBLE RATCHET E2EE</span>
+                  <span>X25519 + AES-256-GCM E2EE</span>
                 </span>
               </div>
             </div>
@@ -232,7 +232,7 @@ export default function HomePage() {
                   <div className="flex flex-col">
                     <span className="text-sm font-semibold text-[#f8fafc] font-mono">bob_sec</span>
                     <span className="text-[11px] text-[#4ade80] flex items-center gap-1 font-mono">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#39ff14]"></span> Verified Ratchet Key
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#39ff14]"></span> Verified Identity Key
                     </span>
                   </div>
                 </div>
@@ -270,11 +270,11 @@ export default function HomePage() {
                 <div className="flex flex-col gap-3 font-sans">
                   <div className="self-start max-w-sm p-3.5 rounded-[2px] bg-[#0c1322] border border-[#1e2e4a] text-xs md:text-sm text-[#cbd5e1]">
                     <div className="text-[10px] text-[#94a3b8] font-mono mb-1">bob_sec // 10:42 AM</div>
-                    Did you advance the ratchet for today's deployment keys?
+                    Did you verify the fingerprint for today's deployment session?
                   </div>
                   <div className="self-end max-w-sm p-3.5 rounded-[2px] bg-[#081a10] border border-[#1b3d22] text-xs md:text-sm text-[#f8fafc] shadow-[0_0_15px_rgba(34,197,94,0.15)]">
                     <div className="text-[10px] text-[#39ff14] font-mono mb-1 text-right">You // 10:43 AM</div>
-                    Done. X25519 DH ratchet advanced. Zero plaintext leaves this machine.
+                    Done. Ephemeral X25519 key sealed. Zero plaintext leaves this machine.
                   </div>
                 </div>
 
@@ -312,10 +312,10 @@ export default function HomePage() {
           <BentoCard span="col-span-1" brackets={true} className="p-5 gap-2.5 border-[#1e2e4a] hover:border-[#22c55e] transition-colors bg-[#0c1322]">
             <div className="flex items-center gap-2 text-[#4ade80] font-mono text-xs font-semibold uppercase tracking-wider">
               <i className="fa-solid fa-repeat text-sm"></i>
-              <span>Double Ratchet E2EE</span>
+              <span>Ephemeral X25519 E2EE</span>
             </div>
             <p className="text-xs text-[#94a3b8] leading-relaxed font-sans">
-              Continuous X25519 Diffie-Hellman + KDF ratcheting delivers Perfect Forward Secrecy and Post-Compromise Security on every single transmission.
+              Fresh ephemeral X25519 Diffie-Hellman + HKDF-SHA256 keys seal every message with AES-256-GCM and periodic identity DH key rotation.
             </p>
           </BentoCard>
 
@@ -325,7 +325,7 @@ export default function HomePage() {
               <span>Zero Server Plaintext</span>
             </div>
             <p className="text-xs text-[#94a3b8] leading-relaxed font-sans">
-              The relay routes blind envelopes in volatile RAM with zero message logging, behavioral tracking, or telemetry persistence.
+              The relay routes blind Protobuf envelopes in RAM for online peers and purges queued offline envelopes immediately once each device drains them.
             </p>
           </BentoCard>
 
@@ -348,7 +348,7 @@ export default function HomePage() {
         <SectionHeader
           tag="CRYPTOGRAPHIC PROTOCOL FLOW"
           title="End-to-End Cryptographic Lifecycle"
-          description="Interactive lab: step through how Vexta seals, blind-relays, and decrypts messages with continuous ratchet forward secrecy."
+          description="Interactive lab: step through how Vexta seals, blind-relays, and decrypts messages with ephemeral X25519 + AES-256-GCM encryption."
         />
 
         <BentoCard hover={false} brackets={true} className="p-6 md:p-8 flex flex-col gap-6 border-[#1e2e4a] bg-[#0c1322]">
@@ -409,7 +409,7 @@ export default function HomePage() {
                 <div className="text-[10px] text-[#94a3b8] uppercase font-medium mb-0.5">// PAYLOAD STATUS:</div>
                 <div className="text-[#39ff14] flex items-center gap-1.5">
                   <i className="fa-solid fa-lock text-[#22c55e] text-xs"></i>
-                  <span>{step === 1 ? 'Sealing with Bob\'s X25519 Ratchet' : 'Message Dispatched'}</span>
+                  <span>{step === 1 ? 'Sealing with Ephemeral X25519' : 'Message Dispatched'}</span>
                 </div>
               </div>
             </div>
@@ -467,7 +467,7 @@ export default function HomePage() {
                 <div className="text-[10px] text-[#94a3b8] uppercase font-medium mb-0.5">// RECIPIENT STATUS:</div>
                 <div className="text-[#39ff14] flex items-center gap-1.5">
                   <i className="fa-solid fa-lock-open text-[#22c55e] text-xs"></i>
-                  <span>{step === 3 ? 'Decrypted with Ratchet Key' : 'Waiting for envelope'}</span>
+                  <span>{step === 3 ? 'Decrypted with HKDF Session Key' : 'Waiting for envelope'}</span>
                 </div>
               </div>
             </div>
@@ -509,9 +509,9 @@ export default function HomePage() {
             <div className="w-11 h-11 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-xl text-[#39ff14]">
               <i className="fa-solid fa-shield-halved"></i>
             </div>
-            <h3 className="font-semibold text-[#f8fafc] uppercase text-sm tracking-wider font-mono">Double Ratchet Protocol</h3>
+            <h3 className="font-semibold text-[#f8fafc] uppercase text-sm tracking-wider font-mono">Ephemeral X25519 Encryption</h3>
             <p className="text-xs text-[#94a3b8] leading-relaxed font-sans">
-              Every message advances an X25519 Diffie-Hellman + KDF ratchet chain, guaranteeing Perfect Forward Secrecy and Break-in Recovery.
+              Every direct message uses a fresh ephemeral X25519 key agreement and HKDF-SHA256 + AES-256-GCM, backed by periodic X25519 key rotation.
             </p>
           </BentoCard>
 
@@ -579,7 +579,7 @@ export default function HomePage() {
               </div>
               <h4 className="font-semibold text-[#f8fafc] uppercase text-sm tracking-wider font-mono">Generate Keys</h4>
               <p className="text-xs text-[#94a3b8] leading-relaxed font-sans">
-                Launch Vexta. Your Ed25519 identity keypair and X25519 ratchet state are generated locally on your device in milliseconds.
+                Launch Vexta. Your Ed25519 identity keypair and X25519 encryption keys are generated locally on your device in milliseconds.
               </p>
               <Link to="/docs" className="text-xs font-mono font-medium text-[#4ade80] hover:text-[#39ff14] uppercase flex items-center gap-1.5 mt-auto">
                 <span>Read Docs</span>
