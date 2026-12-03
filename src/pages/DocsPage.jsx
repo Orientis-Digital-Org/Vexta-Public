@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import BentoCard from '../components/ui/BentoCard';
 import SectionHeader from '../components/ui/SectionHeader';
 import StatusBadge from '../components/ui/StatusBadge';
@@ -7,6 +7,19 @@ import CopyPill from '../components/ui/CopyPill';
 
 export default function DocsPage() {
   const [activeTab, setActiveTab] = useState('guide'); // 'guide' | 'security' | 'plans'
+  const [linuxFormat, setLinuxFormat] = useState('appimage'); // 'appimage' | 'deb' | 'rpm'
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash === '#linux-install') {
+      setActiveTab('guide');
+      const timer = setTimeout(() => {
+        const el = document.getElementById('linux-install');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+  }, [location.hash]);
 
   return (
     <div className="flex flex-col gap-8 py-4 max-w-5xl mx-auto w-full">
@@ -100,14 +113,14 @@ export default function DocsPage() {
                   <div className="flex items-center gap-2 text-[#f8fafc] font-semibold text-xs">
                     <i className="fa-brands fa-windows text-[#4ade80]"></i> Windows
                   </div>
-                  <span className="text-[11px] text-[#94a3b8]">Setup Installer (.exe) or Portable Zip</span>
+                  <span className="text-[11px] text-[#94a3b8]">Setup Installer (.exe), Portable (.exe), or MSI</span>
                 </div>
 
                 <div className="p-3.5 bg-[#0c1322] border border-[#1e2e4a] rounded-[2px] flex flex-col gap-1.5">
                   <div className="flex items-center gap-2 text-[#f8fafc] font-semibold text-xs">
                     <i className="fa-brands fa-linux text-[#4ade80]"></i> Linux
                   </div>
-                  <span className="text-[11px] text-[#94a3b8]">Standalone AppImage or Debian (.deb)</span>
+                  <span className="text-[11px] text-[#94a3b8]">AppImage (Universal), Debian (.deb), or Fedora/RHEL (.rpm)</span>
                 </div>
 
                 <div className="p-3.5 bg-[#0c1322] border border-[#1e2e4a] rounded-[2px] flex flex-col gap-1.5">
@@ -118,7 +131,7 @@ export default function DocsPage() {
                 </div>
               </div>
 
-              <div className="pt-1">
+              <div className="pt-1 flex flex-wrap items-center gap-3">
                 <Link
                   to="/downloads"
                   className="btn-cyber-primary text-xs py-2 px-4 inline-flex items-center gap-2 no-underline"
@@ -126,6 +139,141 @@ export default function DocsPage() {
                   <i className="fa-solid fa-download text-xs text-[#39ff14]"></i>
                   <span>[ GET DOWNLOADS ]</span>
                 </Link>
+                <a
+                  href="#linux-install"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('linux-install')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="text-xs font-mono text-[#4ade80] hover:text-[#39ff14] underline underline-offset-4"
+                >
+                  Linux installation guide &darr;
+                </a>
+              </div>
+            </div>
+
+            {/* Installing on Linux */}
+            <div id="linux-install" className="flex flex-col gap-4 bg-[#08101d] p-4 sm:p-6 md:p-8 rounded-[2px] border border-[#1e2e4a] scroll-mt-24">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <div className="flex items-center gap-3">
+                  <div className="w-7 h-7 rounded-[2px] bg-[#081a10] border border-[#1b3d22] text-[#39ff14] flex items-center justify-center text-sm shrink-0">
+                    <i className="fa-brands fa-linux"></i>
+                  </div>
+                  <h3 className="text-sm md:text-base font-semibold text-[#f8fafc] uppercase tracking-wider font-mono">
+                    Installing on Linux
+                  </h3>
+                </div>
+                <span className="text-[11px] font-mono text-[#4ade80] bg-[#081a10] px-2.5 py-1 rounded-[2px] border border-[#1b3d22]">
+                  x86_64 // AppImage &bull; .deb &bull; .rpm
+                </span>
+              </div>
+
+              <p className="text-xs md:text-sm text-[#94a3b8]">
+                Choose your preferred Linux package format from the <Link to="/downloads" className="text-[#4ade80] hover:text-[#39ff14] underline underline-offset-4">Downloads page</Link>:
+              </p>
+
+              {/* Format Switcher */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 p-1 bg-[#0c1322] border border-[#1e2e4a] rounded-[2px] select-none">
+                {[
+                  { id: 'appimage', label: 'AppImage (Universal)' },
+                  { id: 'deb', label: 'Debian / Ubuntu (.deb)' },
+                  { id: 'rpm', label: 'Fedora / RHEL (.rpm)' },
+                ].map((fmt) => (
+                  <button
+                    key={fmt.id}
+                    type="button"
+                    onClick={() => setLinuxFormat(fmt.id)}
+                    className={`py-2 px-3 rounded-[2px] font-mono text-xs transition-all cursor-pointer ${
+                      linuxFormat === fmt.id
+                        ? 'bg-[#081a10] text-[#39ff14] border border-[#1b3d22] font-semibold'
+                        : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent'
+                    }`}
+                  >
+                    {fmt.label}
+                  </button>
+                ))}
+              </div>
+
+              {linuxFormat === 'appimage' && (
+                <div className="flex flex-col gap-3 p-4 bg-[#0c1322] border border-[#1e2e4a] rounded-[2px]">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <strong className="text-xs sm:text-sm text-[#f8fafc] font-mono">
+                      1. Make executable and launch (Recommended)
+                    </strong>
+                    <StatusBadge label="SUPPORTS IN-APP UPDATES" variant="green" />
+                  </div>
+                  <p className="text-xs text-[#94a3b8] leading-relaxed">
+                    Works across Ubuntu, Fedora, Arch, Debian, and most modern x86_64 distributions without root permissions, and supports verified in-app updates.
+                  </p>
+                  <CopyPill
+                    label="Terminal"
+                    text="chmod +x Vexta_*.appimage && ./Vexta_*.appimage"
+                    truncate={false}
+                  />
+                  <div className="p-3 bg-[#08101d] border-l-2 border-[#22c55e] rounded-[2px] text-xs text-[#94a3b8] flex flex-col gap-2">
+                    <span>
+                      <strong className="text-[#f8fafc] font-mono">// FUSE 2 NOTE:</strong> Newer distributions (Ubuntu 24.04+, Debian 13+, Kali) do not ship FUSE 2 by default. Install <code className="text-[#4ade80] font-mono">libfuse2t64</code> (or <code className="text-[#4ade80] font-mono">libfuse2</code>), or run directly without FUSE:
+                    </span>
+                    <CopyPill
+                      label="Run without FUSE"
+                      text="./Vexta_*.appimage --appimage-extract-and-run"
+                      truncate={false}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {linuxFormat === 'deb' && (
+                <div className="flex flex-col gap-3 p-4 bg-[#0c1322] border border-[#1e2e4a] rounded-[2px]">
+                  <strong className="text-xs sm:text-sm text-[#f8fafc] font-mono">
+                    Debian, Ubuntu, Linux Mint, Pop!_OS, Kali
+                  </strong>
+                  <p className="text-xs text-[#94a3b8] leading-relaxed">
+                    Installing via <code className="text-[#4ade80] font-mono">apt</code> automatically resolves required GTK and WebKitGTK runtime dependencies and registers Vexta in your desktop application menu.
+                  </p>
+                  <CopyPill
+                    label="Install .deb"
+                    text="sudo apt install ./Vexta_*_amd64_Build*.deb"
+                    truncate={false}
+                  />
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#94a3b8] pt-1">
+                    <span>Launch from your app menu or run <code className="text-[#4ade80] font-mono">vexta</code>.</span>
+                    <span>Uninstall anytime: <code className="text-[#4ade80] font-mono">sudo apt remove vexta</code></span>
+                  </div>
+                </div>
+              )}
+
+              {linuxFormat === 'rpm' && (
+                <div className="flex flex-col gap-3 p-4 bg-[#0c1322] border border-[#1e2e4a] rounded-[2px]">
+                  <strong className="text-xs sm:text-sm text-[#f8fafc] font-mono">
+                    Fedora, RHEL, Rocky, AlmaLinux &amp; openSUSE
+                  </strong>
+                  <p className="text-xs text-[#94a3b8] leading-relaxed">
+                    Install with your distribution&apos;s package manager so WebKitGTK and system tray libraries are resolved automatically. Launch from your application menu or run <code className="text-[#4ade80] font-mono">vexta</code>.
+                  </p>
+                  <CopyPill
+                    label="Fedora / RHEL"
+                    text="sudo dnf install ./Vexta-*.x86_64_Build*.rpm"
+                    truncate={false}
+                  />
+                  <CopyPill
+                    label="openSUSE"
+                    text="sudo zypper install ./Vexta-*.x86_64_Build*.rpm"
+                    truncate={false}
+                  />
+                </div>
+              )}
+
+              {/* Optional SHA-256 verification */}
+              <div className="flex flex-col gap-2 pt-2 border-t border-[#1e2e4a]">
+                <span className="text-xs font-mono text-[#94a3b8]">
+                  // OPTIONAL: Verify download integrity before running, then compare with the SHA-256 verifier on the <Link to="/downloads" className="text-[#4ade80] hover:text-[#39ff14] underline underline-offset-4">Downloads page</Link>:
+                </span>
+                <CopyPill
+                  label="Verify SHA-256"
+                  text="sha256sum Vexta_*"
+                  truncate={false}
+                />
               </div>
             </div>
 

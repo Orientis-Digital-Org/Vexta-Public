@@ -68,7 +68,7 @@ export function AppProvider({ children }) {
     if (plat === 'windows' || key.includes('win') || name.includes('win') || name.endsWith('.exe') || name.endsWith('.zip') || name.endsWith('.msi')) {
       return 'windows';
     }
-    if (plat === 'linux' || key.includes('linux') || name.includes('linux') || name.endsWith('.appimage') || name.endsWith('.deb') || name.endsWith('.tar.gz') || name.endsWith('.tgz')) {
+    if (plat === 'linux' || key.includes('linux') || name.includes('linux') || name.endsWith('.appimage') || name.endsWith('.deb') || name.endsWith('.rpm') || name.endsWith('.tar.gz') || name.endsWith('.tgz')) {
       return 'linux';
     }
     if (plat === 'macos' || key.includes('mac') || name.includes('mac') || name.endsWith('.dmg') || name.endsWith('.pkg')) {
@@ -113,6 +113,8 @@ export function AppProvider({ children }) {
           !fn.endsWith('.yml') &&
           !fn.endsWith('.yaml') &&
           !fn.endsWith('.json') &&
+          !fn.endsWith('.sig') &&
+          !fn.endsWith('.sha256') &&
           !fn.endsWith('.map') &&
           !fn.includes('builder-debug')
         );
