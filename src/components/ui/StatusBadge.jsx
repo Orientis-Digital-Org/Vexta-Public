@@ -32,15 +32,15 @@ export default function StatusBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-2 px-3 py-1 rounded-[2px] font-mono text-xs font-semibold uppercase tracking-wider border select-none transition-all ${currentVariant} ${className}`}
+      className={`inline-flex items-center gap-2 max-w-full px-2.5 sm:px-3 py-1 rounded-[2px] font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-wider border select-none transition-all ${currentVariant} ${className}`}
     >
       {pulse && (
-        <span className="relative flex h-2 w-2 mr-0.5">
+        <span className="relative flex h-2 w-2 mr-0.5 shrink-0">
           <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${dotColor} opacity-75`}></span>
           <span className={`relative inline-flex rounded-full h-2 w-2 ${dotColor}`}></span>
         </span>
       )}
-      {icon && !pulse && <i className={`${icon} text-xs`}></i>}
+      {icon && !pulse && <i className={`${icon} text-xs shrink-0`}></i>}
       <span>{label}</span>
     </span>
   );

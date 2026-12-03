@@ -10,15 +10,15 @@ export default function Footer() {
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Status Indicator Bar */}
-        <div className="flex items-center justify-between border-b border-[#1e2e4a] pb-4 mb-10 flex-wrap gap-4 select-none">
+        <div className="flex items-start sm:items-center justify-between border-b border-[#1e2e4a] pb-4 mb-10 flex-wrap gap-3 sm:gap-4 select-none">
           <div className="flex items-center gap-2.5">
-            <span className="status-pulse"></span>
-            <span className="font-mono text-xs md:text-sm tracking-widest uppercase text-[#4ade80] font-semibold">
+            <span className="status-pulse shrink-0"></span>
+            <span className="font-mono text-xs md:text-sm tracking-wider md:tracking-widest uppercase text-[#4ade80] font-semibold">
               // VEXTA APP // SOVEREIGN ENCRYPTED MESSENGER
             </span>
           </div>
-          <div className="font-mono text-[11px] md:text-xs text-[#94a3b8] tracking-widest uppercase font-medium flex items-center gap-2">
-            <span className="text-[#39ff14]">[OK]</span>
+          <div className="font-mono text-[11px] md:text-xs text-[#94a3b8] tracking-wider md:tracking-widest uppercase font-medium flex items-start sm:items-center gap-2">
+            <span className="text-[#39ff14] shrink-0">[OK]</span>
             <span>ED25519 + X25519 + ML-KEM-768 E2EE // TACLOBAN REGIONAL HQ</span>
           </div>
         </div>
@@ -132,15 +132,15 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="pt-6 border-t border-[#1e2e4a] flex flex-col md:flex-row items-center justify-between text-xs text-[#94a3b8] font-mono gap-4 select-none">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]"></span>
+        <div className="pt-6 border-t border-[#1e2e4a] flex flex-col md:flex-row items-center justify-between text-xs text-[#94a3b8] font-mono gap-4 text-center md:text-left select-none">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] shrink-0"></span>
             <span>&copy; {new Date().getFullYear()} ORIENTIS DIGITAL // NODE_R08 // SYSTEM_OPERATIONAL</span>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-6">
             <NavLink to="/privacy" className="hover:text-[#39ff14] transition-colors">PRIVACY_POLICY</NavLink>
             <NavLink to="/terms" className="hover:text-[#39ff14] transition-colors">TERMS_OF_SERVICE</NavLink>
-            <span className="text-[#1e2e4a]">|</span>
+            <span className="text-[#1e2e4a] hidden sm:inline">|</span>
             <span className="text-[#cbd5e1]">VEXTA_v2.0_SOVEREIGN</span>
           </div>
         </div>

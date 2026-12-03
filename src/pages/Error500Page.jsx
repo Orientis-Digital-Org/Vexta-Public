@@ -5,11 +5,11 @@ import BentoCard from '../components/ui/BentoCard';
 export default function Error500Page() {
   return (
     <div className="flex flex-col items-center justify-center min-h-[65vh] py-12 relative select-none">
-      <BentoCard hover={false} brackets={true} className="container max-w-lg p-10 rounded-[3px] text-center flex flex-col items-center gap-4 relative z-10 border-[#ef4444]/40 bg-[#0c1322] shadow-2xl">
-        <div className="font-mono text-7xl font-bold text-[#f87171] tracking-tighter drop-shadow-[0_0_25px_rgba(239,68,68,0.4)] animate-pulse">
+      <BentoCard hover={false} brackets={true} className="container max-w-lg p-6 sm:p-10 rounded-[3px] text-center flex flex-col items-center gap-4 relative z-10 border-[#ef4444]/40 bg-[#0c1322] shadow-2xl">
+        <div className="font-mono text-5xl sm:text-7xl font-bold text-[#f87171] tracking-tighter drop-shadow-[0_0_25px_rgba(239,68,68,0.4)] animate-pulse">
           500
         </div>
-        <h1 className="text-lg font-bold uppercase tracking-wider text-[#f8fafc] font-mono">// SERVER_CRITICAL_EXCEPTION</h1>
+        <h1 className="text-base sm:text-lg font-bold uppercase tracking-wider text-[#f8fafc] font-mono break-words">// SERVER_CRITICAL_EXCEPTION</h1>
         <p className="text-xs text-[#94a3b8] font-sans leading-relaxed">
           An unexpected internal processing exception occurred in the relay buffer pipeline.
         </p>

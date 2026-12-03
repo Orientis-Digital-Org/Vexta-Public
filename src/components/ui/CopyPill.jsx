@@ -21,9 +21,9 @@ export default function CopyPill({
       onClick={handleCopy}
       type="button"
       title="Click to copy to clipboard"
-      className={`group flex items-center justify-between gap-3 px-4 py-2.5 bg-[#08101d] border border-[#1e2e4a] hover:border-[#22c55e] hover:bg-[#0c182c] rounded-[2px] font-mono text-xs md:text-sm text-[#cbd5e1] transition-all cursor-pointer select-none text-left ${className}`}
+      className={`group flex items-center justify-between gap-2 sm:gap-3 max-w-full min-w-0 px-3 sm:px-4 py-2 sm:py-2.5 bg-[#08101d] border border-[#1e2e4a] hover:border-[#22c55e] hover:bg-[#0c182c] rounded-[2px] font-mono text-xs md:text-sm text-[#cbd5e1] transition-all cursor-pointer select-none text-left ${className}`}
     >
-      <div className="flex flex-col min-w-0">
+      <div className="flex flex-col min-w-0 flex-1">
         {label && (
           <span className="text-[10px] uppercase tracking-wider text-[#94a3b8] font-bold block mb-0.5">
             // {label}

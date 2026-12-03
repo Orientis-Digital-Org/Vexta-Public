@@ -22,22 +22,22 @@ export default function CookieBanner() {
   return (
     <aside
       aria-label="Privacy and Zero Telemetry Notice"
-      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 rounded-[3px] bg-[#0c1322]/95 border border-[#1b3d22] p-5 shadow-[0_10px_35px_rgba(0,0,0,0.85)] font-sans text-[#f8fafc] transition-all backdrop-blur-md hud-corner-bracket"
+      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 rounded-[3px] bg-[#0c1322]/95 border border-[#1b3d22] p-4 sm:p-5 shadow-[0_10px_35px_rgba(0,0,0,0.85)] font-sans text-[#f8fafc] transition-all backdrop-blur-md hud-corner-bracket"
     >
       <div className="flex items-start justify-between gap-3 mb-2">
         <div className="flex items-center gap-2 font-mono text-xs uppercase text-[#4ade80] font-semibold tracking-wider">
-          <span className="status-pulse"></span>
+          <span className="status-pulse shrink-0"></span>
           <span>// ZERO-TELEMETRY NOTICE</span>
         </div>
       </div>
       <p className="text-xs text-[#94a3b8] leading-relaxed mb-4">
         Vexta is sovereign and zero-knowledge. We deploy zero tracking cookies, zero behavioral beacons, and zero centralized user registries. Your cryptographic keys and chat history reside exclusively on your local hardware.
       </p>
-      <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#1e2e4a]">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#1e2e4a]">
         <button
           type="button"
           onClick={handleDismiss}
-          className="btn-cyber-primary text-xs py-1.5 px-4 h-auto cursor-pointer"
+          className="btn-cyber-primary text-xs py-2 px-4 h-auto cursor-pointer"
         >
           [ ACKNOWLEDGE ]
         </button>

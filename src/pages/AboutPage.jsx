@@ -56,7 +56,7 @@ export default function AboutPage() {
   return (
     <div className="flex flex-col gap-8 py-4 max-w-5xl mx-auto w-full">
       {/* 1. Page Header */}
-      <BentoCard hover={false} brackets={true} className="p-8 md:p-12 flex flex-col items-center text-center gap-6 border-[#1e2e4a] bg-[#0c1322]">
+      <BentoCard hover={false} brackets={true} className="p-5 sm:p-8 md:p-12 flex flex-col items-center text-center gap-6 border-[#1e2e4a] bg-[#0c1322]">
         <SectionHeader
           tag="MISSION STATEMENT"
           title="The Story Behind Vexta"
@@ -71,9 +71,9 @@ export default function AboutPage() {
       </BentoCard>
 
       {/* 2. Mission Statement */}
-      <BentoCard hover={false} brackets={true} className="p-8 md:p-12 flex flex-col gap-6 border-[#1e2e4a] bg-[#0c1322] leading-relaxed">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg">
+      <BentoCard hover={false} brackets={true} className="p-5 sm:p-8 md:p-12 flex flex-col gap-6 border-[#1e2e4a] bg-[#0c1322] leading-relaxed">
+        <div className="flex items-start sm:items-center gap-3">
+          <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg shrink-0">
             <i className="fa-solid fa-quote-left"></i>
           </div>
           <div>
@@ -109,15 +109,15 @@ export default function AboutPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {problems.map((item, idx) => (
-            <BentoCard key={idx} hover={true} brackets={true} className="p-6 md:p-8 flex flex-col gap-5 border-[#1e2e4a] bg-[#0c1322]">
+            <BentoCard key={idx} hover={true} brackets={true} className="p-5 sm:p-6 md:p-8 flex flex-col gap-5 border-[#1e2e4a] bg-[#0c1322]">
               <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg shrink-0">
                 <i className={item.icon}></i>
               </div>
 
               {/* Problem Block */}
-              <div className="flex flex-col gap-1.5 p-4 rounded-[2px] bg-[#2b0d0d]/30 border border-[#ef4444]/30">
-                <div className="flex items-center gap-2 text-[#f87171] font-mono text-xs font-semibold uppercase tracking-wider">
-                  <i className="fa-solid fa-triangle-exclamation"></i>
+              <div className="flex flex-col gap-1.5 p-3.5 sm:p-4 rounded-[2px] bg-[#2b0d0d]/30 border border-[#ef4444]/30">
+                <div className="flex items-start gap-2 text-[#f87171] font-mono text-xs font-semibold uppercase tracking-wider">
+                  <i className="fa-solid fa-triangle-exclamation shrink-0 mt-0.5"></i>
                   <span>The Problem: {item.problemTitle}</span>
                 </div>
                 <p className="text-xs text-[#94a3b8] leading-relaxed">
@@ -126,9 +126,9 @@ export default function AboutPage() {
               </div>
 
               {/* Solution Block */}
-              <div className="flex flex-col gap-1.5 p-4 rounded-[2px] bg-[#081a10] border border-[#1b3d22]">
-                <div className="flex items-center gap-2 text-[#4ade80] font-mono text-xs font-semibold uppercase tracking-wider">
-                  <i className="fa-solid fa-shield-check"></i>
+              <div className="flex flex-col gap-1.5 p-3.5 sm:p-4 rounded-[2px] bg-[#081a10] border border-[#1b3d22]">
+                <div className="flex items-start gap-2 text-[#4ade80] font-mono text-xs font-semibold uppercase tracking-wider">
+                  <i className="fa-solid fa-shield-check shrink-0 mt-0.5"></i>
                   <span>The Vexta Solution: {item.solutionTitle}</span>
                 </div>
                 <p className="text-xs text-[#cbd5e1] leading-relaxed">
@@ -158,13 +158,13 @@ export default function AboutPage() {
       </div>
 
       {/* 5. Developer Section: Orientis Digital */}
-      <BentoCard hover={false} brackets={true} className="p-8 md:p-10 flex flex-col md:flex-row gap-8 items-center border-[#1e2e4a] bg-[#0c1322] shadow-2xl">
+      <BentoCard hover={false} brackets={true} className="p-5 sm:p-8 md:p-10 flex flex-col md:flex-row gap-6 md:gap-8 items-center border-[#1e2e4a] bg-[#0c1322] shadow-2xl">
         <div className="w-24 h-24 bg-[#081a10] border border-[#1b3d22] rounded-[3px] flex items-center justify-center overflow-hidden shrink-0 p-4 shadow-lg">
           <img src="/img/orientis-logo.png" alt="Orientis Digital Logo" className="w-full h-full object-contain" />
         </div>
 
-        <div className="flex-1 flex flex-col gap-3.5 text-left">
-          <div className="flex items-center gap-2">
+        <div className="flex-1 flex flex-col gap-3.5 text-left w-full">
+          <div className="flex flex-wrap items-center gap-2">
             <StatusBadge label="CORE DEVELOPER" variant="neon" />
             <span className="text-xs font-mono text-[#94a3b8]">// TACLOBAN REGIONAL HQ</span>
           </div>
@@ -198,7 +198,7 @@ export default function AboutPage() {
               href="https://orientis.digital/"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-cyber-primary text-xs py-2 px-4 no-underline inline-flex items-center gap-2"
+              className="btn-cyber-primary w-full sm:w-auto text-xs py-2.5 px-4 no-underline inline-flex items-center justify-center gap-2"
             >
               <span>[ VISIT ORIENTIS DIGITAL ]</span>
               <i className="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -208,24 +208,24 @@ export default function AboutPage() {
       </BentoCard>
 
       {/* 6. Ready to Join Banner */}
-      <BentoCard hover={false} brackets={true} className="p-8 md:p-10 flex flex-col items-center text-center gap-4 border-[#1e2e4a] bg-[#08101d]">
+      <BentoCard hover={false} brackets={true} className="p-5 sm:p-8 md:p-10 flex flex-col items-center text-center gap-4 border-[#1e2e4a] bg-[#08101d]">
         <h3 className="text-xl md:text-2xl font-bold text-[#f8fafc] uppercase font-sans">
           Ready to Take Back Your Communications?
         </h3>
         <p className="text-xs md:text-sm text-[#94a3b8] max-w-lg">
           Download Vexta today. Setup takes less than 30 seconds with no personal credentials required.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2 w-full sm:w-auto">
           <Link
             to="/downloads"
-            className="btn-cyber-primary px-6 py-2.5 text-xs md:text-sm flex items-center gap-2 no-underline"
+            className="btn-cyber-primary w-full sm:w-auto px-6 py-2.5 text-xs md:text-sm flex items-center justify-center gap-2 no-underline"
           >
             <i className="fa-solid fa-download text-xs text-[#39ff14]"></i>
             <span>[ DOWNLOAD VEXTA ]</span>
           </Link>
           <Link
             to="/docs"
-            className="btn-cyber-ghost px-6 py-2.5 text-xs md:text-sm flex items-center gap-2 no-underline"
+            className="btn-cyber-ghost w-full sm:w-auto px-6 py-2.5 text-xs md:text-sm flex items-center justify-center gap-2 no-underline"
           >
             <i className="fa-solid fa-book-open text-xs text-[#4ade80]"></i>
             <span>[ READ PROTOCOL DOCS ]</span>

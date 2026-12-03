@@ -103,13 +103,13 @@ export default function DownloadsPage() {
 
       {loading ? (
         /* LOADING STATE */
-        <BentoCard hover={false} brackets={true} className="p-8 md:p-12 border-[#1e2e4a] bg-[#0c1322] flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-5 w-full md:w-auto">
-            <div className="w-14 h-14 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-2xl shrink-0">
+        <BentoCard hover={false} brackets={true} className="p-5 sm:p-8 md:p-12 border-[#1e2e4a] bg-[#0c1322] flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-4 sm:gap-5 w-full md:w-auto">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-xl sm:text-2xl shrink-0">
               <i className="fa-solid fa-cloud-arrow-down animate-bounce"></i>
             </div>
-            <div className="flex flex-col text-left flex-1 gap-1">
-              <span className="text-base font-mono font-semibold text-[#f8fafc] uppercase tracking-wider">
+            <div className="flex flex-col text-left flex-1 gap-1 min-w-0">
+              <span className="text-sm sm:text-base font-mono font-semibold text-[#f8fafc] uppercase tracking-wider">
                 Querying Release Repositories...
               </span>
               <span className="text-xs text-[#94a3b8] font-mono">
@@ -117,7 +117,7 @@ export default function DownloadsPage() {
               </span>
             </div>
           </div>
-          <div className="w-full md:w-40 h-10 rounded-[2px] bg-[#08101d] border border-[#1e2e4a] flex items-center justify-center font-mono text-xs text-[#4ade80] uppercase tracking-wider">
+          <div className="w-full md:w-40 h-10 rounded-[2px] bg-[#08101d] border border-[#1e2e4a] flex items-center justify-center font-mono text-xs text-[#4ade80] uppercase tracking-wider shrink-0">
             <i className="fa-solid fa-circle-notch fa-spin mr-2 text-[#39ff14]"></i>
             Connecting
           </div>
@@ -128,14 +128,14 @@ export default function DownloadsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             {/* CARD 1: WINDOWS */}
-            <BentoCard span="col-span-1" brackets={true} className="p-6 md:p-7 flex flex-col justify-between gap-6 bg-[#0c1322] border-[#1e2e4a] hover:border-[#22c55e] transition-colors">
+            <BentoCard span="col-span-1" brackets={true} className="p-5 sm:p-6 md:p-7 flex flex-col justify-between gap-6 bg-[#0c1322] border-[#1e2e4a] hover:border-[#22c55e] transition-colors">
               <div className="flex flex-col gap-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div className="w-12 h-12 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-2xl shrink-0">
                       <i className="fa-brands fa-windows"></i>
                     </div>
-                    <div className="flex flex-col">
+                    <div className="flex flex-col min-w-0">
                       <h2 className="text-lg font-bold text-[#f8fafc] uppercase font-mono">Windows</h2>
                       <span className="text-xs font-mono text-[#94a3b8]">x64 (Windows 10 / 11)</span>
                     </div>
@@ -196,14 +196,14 @@ export default function DownloadsPage() {
             </BentoCard>
 
             {/* CARD 2: ANDROID */}
-            <BentoCard span="col-span-1" brackets={true} className="p-6 md:p-7 flex flex-col justify-between gap-6 bg-[#0c1322] border-[#1e2e4a] hover:border-[#22c55e] transition-colors">
+            <BentoCard span="col-span-1" brackets={true} className="p-5 sm:p-6 md:p-7 flex flex-col justify-between gap-6 bg-[#0c1322] border-[#1e2e4a] hover:border-[#22c55e] transition-colors">
               <div className="flex flex-col gap-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div className="w-12 h-12 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-2xl shrink-0">
                       <i className="fa-brands fa-android"></i>
                     </div>
-                    <div className="flex flex-col">
+                    <div className="flex flex-col min-w-0">
                       <h2 className="text-lg font-bold text-[#f8fafc] uppercase font-mono">Android</h2>
                       <span className="text-xs font-mono text-[#94a3b8]">ARM64 (Android 8.0+)</span>
                     </div>
@@ -257,14 +257,14 @@ export default function DownloadsPage() {
             </BentoCard>
 
             {/* CARD 3: LINUX */}
-            <BentoCard span="col-span-1" brackets={true} className="p-6 md:p-7 flex flex-col justify-between gap-6 bg-[#0c1322] border-[#1e2e4a] hover:border-[#22c55e] transition-colors">
+            <BentoCard span="col-span-1" brackets={true} className="p-5 sm:p-6 md:p-7 flex flex-col justify-between gap-6 bg-[#0c1322] border-[#1e2e4a] hover:border-[#22c55e] transition-colors">
               <div className="flex flex-col gap-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="flex items-center gap-3 min-w-0">
                     <div className="w-12 h-12 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-2xl shrink-0">
                       <i className="fa-brands fa-linux"></i>
                     </div>
-                    <div className="flex flex-col">
+                    <div className="flex flex-col min-w-0">
                       <h2 className="text-lg font-bold text-[#f8fafc] uppercase font-mono">Linux</h2>
                       <span className="text-xs font-mono text-[#94a3b8]">x86_64 / Debian</span>
                     </div>
@@ -331,17 +331,17 @@ export default function DownloadsPage() {
             <BentoCard hover={false} brackets={true} className="p-0 overflow-hidden bg-[#0c1322] border-[#1e2e4a]">
               <button
                 onClick={() => setShowVerifier(!showVerifier)}
-                className="w-full p-4 md:p-5 flex items-center justify-between text-xs font-mono font-semibold uppercase text-[#4ade80] hover:text-[#39ff14] bg-[#08101d] transition-colors cursor-pointer select-none"
+                className="w-full p-4 md:p-5 flex items-center justify-between gap-3 text-left text-xs font-mono font-semibold uppercase text-[#4ade80] hover:text-[#39ff14] bg-[#08101d] transition-colors cursor-pointer select-none"
               >
-                <span className="flex items-center gap-2.5">
-                  <i className="fa-solid fa-fingerprint text-sm text-[#39ff14]"></i>
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <i className="fa-solid fa-fingerprint text-sm text-[#39ff14] shrink-0"></i>
                   <span>VERIFY SHA-256 RELEASE CHECKSUM</span>
                 </span>
-                <i className={`fa-solid ${showVerifier ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs text-[#94a3b8]`}></i>
+                <i className={`fa-solid ${showVerifier ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs text-[#94a3b8] shrink-0`}></i>
               </button>
 
               {showVerifier && (
-                <div className="p-6 border-t border-[#1e2e4a] flex flex-col gap-4 bg-[#070b12]">
+                <div className="p-4 sm:p-6 border-t border-[#1e2e4a] flex flex-col gap-4 bg-[#070b12]">
                   <input
                     type="text"
                     value={verifyHashInput}
@@ -353,14 +353,14 @@ export default function DownloadsPage() {
                   {verifyHashInput.trim() && (
                     <div>
                       {matchingDownload ? (
-                        <div className="p-3.5 rounded-[2px] bg-[#062016] border border-[#22c55e]/50 flex items-center gap-3 text-xs font-mono text-[#39ff14]">
-                          <i className="fa-solid fa-circle-check text-base text-[#22c55e]"></i>
-                          <span><strong>CHECKSUM VERIFIED:</strong> Matches official release <strong>{matchingDownload.filename}</strong></span>
+                        <div className="p-3.5 rounded-[2px] bg-[#062016] border border-[#22c55e]/50 flex items-start sm:items-center gap-3 text-xs font-mono text-[#39ff14]">
+                          <i className="fa-solid fa-circle-check text-base text-[#22c55e] shrink-0 mt-0.5 sm:mt-0"></i>
+                          <span className="break-words min-w-0"><strong>CHECKSUM VERIFIED:</strong> Matches official release <strong>{matchingDownload.filename}</strong></span>
                         </div>
                       ) : (
-                        <div className="p-3.5 rounded-[2px] bg-[#2b0d0d] border border-[#ef4444]/50 flex items-center gap-3 text-xs font-mono text-[#f87171]">
-                          <i className="fa-solid fa-triangle-exclamation text-base text-[#ef4444]"></i>
-                          <span><strong>NO MATCH FOUND:</strong> Checksum does not match any official release artifacts.</span>
+                        <div className="p-3.5 rounded-[2px] bg-[#2b0d0d] border border-[#ef4444]/50 flex items-start sm:items-center gap-3 text-xs font-mono text-[#f87171]">
+                          <i className="fa-solid fa-triangle-exclamation text-base text-[#ef4444] shrink-0 mt-0.5 sm:mt-0"></i>
+                          <span className="break-words min-w-0"><strong>NO MATCH FOUND:</strong> Checksum does not match any official release artifacts.</span>
                         </div>
                       )}
                     </div>
@@ -373,17 +373,17 @@ export default function DownloadsPage() {
             <BentoCard hover={false} brackets={true} className="p-0 overflow-hidden bg-[#0c1322] border-[#1e2e4a]">
               <button
                 onClick={() => setShowArchive(!showArchive)}
-                className="w-full p-4 md:p-5 flex items-center justify-between text-xs font-mono font-semibold uppercase text-[#4ade80] hover:text-[#39ff14] bg-[#08101d] transition-colors cursor-pointer select-none"
+                className="w-full p-4 md:p-5 flex items-center justify-between gap-3 text-left text-xs font-mono font-semibold uppercase text-[#4ade80] hover:text-[#39ff14] bg-[#08101d] transition-colors cursor-pointer select-none"
               >
-                <span className="flex items-center gap-2.5">
-                  <i className="fa-solid fa-clock-rotate-left text-sm text-[#22c55e]"></i>
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <i className="fa-solid fa-clock-rotate-left text-sm text-[#22c55e] shrink-0"></i>
                   <span>RELEASE ARCHIVE &amp; HISTORICAL VERSIONS</span>
                 </span>
-                <i className={`fa-solid ${showArchive ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs text-[#94a3b8]`}></i>
+                <i className={`fa-solid ${showArchive ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs text-[#94a3b8] shrink-0`}></i>
               </button>
 
               {showArchive && (
-                <div className="p-6 border-t border-[#1e2e4a] flex flex-col gap-4 bg-[#070b12]">
+                <div className="p-4 sm:p-6 border-t border-[#1e2e4a] flex flex-col gap-4 bg-[#070b12]">
                   {availableVersions && availableVersions.length > 0 && (
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-mono text-[#94a3b8] mr-1">// FILTER VERSION:</span>
@@ -408,17 +408,17 @@ export default function DownloadsPage() {
                       olderDownloads.map((dl) => (
                         <div
                           key={dl.filename}
-                          className="flex items-center justify-between p-3 rounded-[2px] bg-[#0c1322] border border-[#1e2e4a] text-xs font-mono"
+                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 p-3 rounded-[2px] bg-[#0c1322] border border-[#1e2e4a] text-xs font-mono"
                         >
-                          <div className="flex items-center gap-3 truncate">
-                            <span className="text-[#39ff14] font-semibold">v{dl.version}{dl.build_number ? ` (b${dl.build_number})` : ''}</span>
-                            <span className="text-[#cbd5e1] truncate">{dl.filename}</span>
+                          <div className="min-w-0 flex-1 flex flex-wrap sm:flex-nowrap items-center gap-x-2.5 gap-y-1">
+                            <span className="text-[#39ff14] font-semibold shrink-0">v{dl.version}{dl.build_number ? ` (b${dl.build_number})` : ''}</span>
+                            <span className="text-[#cbd5e1] truncate min-w-0">{dl.filename}</span>
                           </div>
-                          <div className="flex items-center gap-3 shrink-0">
+                          <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                             <span className="text-[#94a3b8] text-[11px]">{dl.size}</span>
                             <button
                               onClick={() => triggerDownload(dl)}
-                              className="btn-cyber-primary px-3 py-1 text-xs"
+                              className="btn-cyber-primary px-3 py-1.5 h-auto min-h-0 text-xs"
                             >
                               GET
                             </button>

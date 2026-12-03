@@ -1,9 +1,10 @@
 import React from 'react';
+import { twMerge } from 'tailwind-merge';
 
 export default function BentoCard({
   children,
   className = '',
-  span = 'col-span-12',
+  span = '',
   hover = true,
   glow = false,
   brackets = false,
@@ -23,7 +24,15 @@ export default function BentoCard({
     <div
       id={id}
       onClick={onClick}
-      className={`relative bg-[#0c1322] border rounded-[4px] p-6 md:p-8 flex flex-col overflow-hidden text-[#f8fafc] ${span} ${hoverClass} ${glowClass} ${bracketClass} ${clickableClass} ${className}`}
+      className={twMerge(
+        'relative bg-[#0c1322] border rounded-[4px] p-5 sm:p-6 md:p-8 flex flex-col overflow-hidden min-w-0 text-[#f8fafc]',
+        span,
+        hoverClass,
+        glowClass,
+        bracketClass,
+        clickableClass,
+        className
+      )}
     >
       {children}
     </div>

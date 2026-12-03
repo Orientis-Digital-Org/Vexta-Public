@@ -5,10 +5,10 @@ import BentoCard from '../components/ui/BentoCard';
 
 export default function PrivacyPage() {
   return (
-    <div className="space-y-12 max-w-5xl mx-auto py-4">
+    <div className="space-y-8 sm:space-y-12 max-w-5xl mx-auto py-4">
       
       {/* Header */}
-      <BentoCard hover={false} brackets={true} className="text-center p-8 md:p-12 space-y-4 bg-[#0c1322] border-[#1e2e4a]">
+      <BentoCard hover={false} brackets={true} className="text-center p-5 sm:p-8 md:p-12 space-y-4 bg-[#0c1322] border-[#1e2e4a]">
         <div className="flex justify-center">
           <StatusBadge label="ZERO-KNOWLEDGE ARCHITECTURE" variant="green" />
         </div>
@@ -56,14 +56,14 @@ export default function PrivacyPage() {
       </div>
 
       {/* Main Legal Clauses */}
-      <BentoCard hover={false} brackets={true} className="bg-[#0c1322] border-[#1e2e4a] p-6 sm:p-10 space-y-8 font-sans text-xs sm:text-sm text-[#94a3b8] leading-relaxed">
+      <BentoCard hover={false} brackets={true} className="bg-[#0c1322] border-[#1e2e4a] p-5 sm:p-8 md:p-10 space-y-8 font-sans text-xs sm:text-sm text-[#94a3b8] leading-relaxed">
         
         <section className="space-y-3">
           <h2 className="font-mono text-sm font-semibold text-[#4ade80] uppercase tracking-wider flex items-center gap-2">
             <span>//</span> 1. SCOPE &amp; PROTOCOL PURPOSE
           </h2>
           <p>
-            This Privacy Policy governs the Vexta sovereign messaging application (Windows, Linux, Android) and its public documentation gateway (<code className="font-mono text-[#4ade80] text-xs">vexta.orientis.digital</code>), operated by Orientis Digital (&ldquo;Orientis&rdquo;, &ldquo;we&rdquo;).
+            This Privacy Policy governs the Vexta sovereign messaging application (Windows, Linux, Android) and its public documentation gateway (<code className="font-mono text-[#4ade80] text-xs break-words">vexta.orientis.digital</code>), operated by Orientis Digital (&ldquo;Orientis&rdquo;, &ldquo;we&rdquo;).
           </p>
           <p>
             Vexta operates strictly under an end-to-end encrypted, zero-knowledge architecture. We cannot view message contents, inspect contact rosters, or forge identity keys.
@@ -111,7 +111,7 @@ export default function PrivacyPage() {
           </p>
           <a
             href="mailto:orientisdigital.official@gmail.com"
-            className="text-[#39ff14] hover:underline inline-block font-mono"
+            className="text-[#39ff14] hover:underline inline-block font-mono break-all"
           >
             orientisdigital.official@gmail.com
           </a>

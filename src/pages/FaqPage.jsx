@@ -120,7 +120,7 @@ export default function FaqPage() {
   return (
     <div className="flex flex-col gap-8 py-4 max-w-5xl mx-auto w-full text-[#cbd5e1]">
       {/* 1. Header Hero Bento */}
-      <BentoCard hover={false} brackets={true} className="p-8 md:p-12 text-center flex flex-col items-center gap-5 relative overflow-hidden border-[#1e2e4a] bg-[#0c1322]">
+      <BentoCard hover={false} brackets={true} className="p-5 sm:p-8 md:p-12 text-center flex flex-col items-center gap-5 relative overflow-hidden border-[#1e2e4a] bg-[#0c1322]">
         <div className="w-14 h-14 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-2xl text-[#39ff14] shadow-[0_0_20px_rgba(34,197,94,0.2)]">
           <i className="fa-solid fa-circle-question"></i>
         </div>
@@ -143,7 +143,7 @@ export default function FaqPage() {
             <button
               key={cat.key}
               onClick={() => setActiveCategory(cat.key)}
-              className={"px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider rounded-[2px] transition-all cursor-pointer flex items-center gap-2 border " + (
+              className={"px-2.5 sm:px-3.5 py-1.5 font-mono text-[11px] sm:text-xs uppercase tracking-wider rounded-[2px] transition-all cursor-pointer flex items-center gap-2 border " + (
                 activeCategory === cat.key
                   ? 'bg-[#081a10] text-[#39ff14] border-[#1b3d22] shadow-[0_0_10px_rgba(34,197,94,0.18)] font-semibold'
                   : 'bg-[#08101d] text-[#94a3b8] border-[#1e2e4a] hover:text-[#f8fafc] hover:bg-[#0c1322]'
@@ -215,10 +215,10 @@ export default function FaqPage() {
               >
                 <button
                   onClick={() => toggleFaq(faq.id)}
-                  className="w-full text-left p-4 md:p-5 flex justify-between items-center gap-4 focus:outline-none cursor-pointer group select-none"
+                  className="w-full text-left p-4 md:p-5 flex justify-between items-start sm:items-center gap-3 focus:outline-none cursor-pointer group select-none"
                 >
-                  <span className="text-sm font-semibold text-[#f8fafc] group-hover:text-[#4ade80] transition-colors flex items-center gap-3">
-                    <span className="text-[#39ff14] font-mono text-xs">{isOpen ? '>' : '#'}</span>
+                  <span className="text-sm font-semibold text-[#f8fafc] group-hover:text-[#4ade80] transition-colors flex items-start sm:items-center gap-2.5 sm:gap-3 text-left leading-snug">
+                    <span className="text-[#39ff14] font-mono text-xs shrink-0 mt-0.5 sm:mt-0">{isOpen ? '>' : '#'}</span>
                     <span>{faq.question}</span>
                   </span>
                   <span
@@ -231,7 +231,7 @@ export default function FaqPage() {
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-[#1e2e4a] bg-[#070b12] p-5 md:p-6 text-xs md:text-sm text-[#94a3b8] leading-relaxed font-sans">
+                  <div className="border-t border-[#1e2e4a] bg-[#070b12] p-4 sm:p-5 md:p-6 text-xs md:text-sm text-[#94a3b8] leading-relaxed font-sans">
                     {faq.answer}
                   </div>
                 )}
@@ -239,7 +239,7 @@ export default function FaqPage() {
             );
           })
         ) : (
-          <BentoCard hover={false} brackets={true} className="p-12 items-center justify-center text-center gap-4 border-[#1e2e4a] bg-[#0c1322]">
+          <BentoCard hover={false} brackets={true} className="p-8 sm:p-12 items-center justify-center text-center gap-4 border-[#1e2e4a] bg-[#0c1322]">
             <i className="fa-solid fa-magnifying-glass text-[#64748b] text-2xl animate-pulse"></i>
             <div className="text-xs font-mono text-[#94a3b8] uppercase">
               No questions matching "{search}"
@@ -258,8 +258,8 @@ export default function FaqPage() {
       </div>
 
       {/* 4. Still Have Questions Banner */}
-      <BentoCard brackets={true} className="p-7 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border-[#1e2e4a] bg-[#0c1322] shadow-xl">
-        <div className="flex items-center gap-4">
+      <BentoCard brackets={true} className="p-5 sm:p-7 md:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-6 border-[#1e2e4a] bg-[#0c1322] shadow-xl">
+        <div className="flex items-start sm:items-center gap-4">
           <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg shrink-0">
             <i className="fa-solid fa-book-open"></i>
           </div>
@@ -272,7 +272,7 @@ export default function FaqPage() {
         </div>
         <Link
           to="/docs"
-          className="btn-cyber-primary px-5 py-2.5 text-xs font-mono tracking-wider shrink-0 no-underline inline-flex items-center gap-2"
+          className="btn-cyber-primary w-full sm:w-auto px-5 py-2.5 text-xs font-mono tracking-wider shrink-0 no-underline inline-flex items-center justify-center gap-2"
         >
           <span>[ USER MANUAL ]</span>
           <i className="fa-solid fa-arrow-right text-[10px]"></i>

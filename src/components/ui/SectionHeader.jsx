@@ -12,8 +12,8 @@ export default function SectionHeader({
   return (
     <div className={`flex flex-col gap-3 max-w-3xl ${align === 'center' ? 'mx-auto' : ''} ${alignmentClass} ${className}`}>
       {tag && (
-        <span className="text-[#22c55e] text-xs md:text-sm font-semibold uppercase tracking-widest font-mono flex items-center gap-2">
-          <span className="status-pulse"></span>
+        <span className={`text-[#22c55e] text-[11px] sm:text-xs md:text-sm font-semibold uppercase tracking-widest font-mono flex flex-wrap items-center gap-2 ${align === 'center' ? 'justify-center' : ''}`}>
+          <span className="status-pulse shrink-0"></span>
           <span>// {tag}</span>
         </span>
       )}

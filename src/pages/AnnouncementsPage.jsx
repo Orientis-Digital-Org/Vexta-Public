@@ -25,7 +25,7 @@ export default function AnnouncementsPage() {
   return (
     <div className="flex flex-col gap-10 py-4 text-[#cbd5e1] min-h-[75vh] w-full">
       {/* Hero Header Bento */}
-      <BentoCard hover={false} brackets={true} className="p-8 md:p-12 text-center flex flex-col items-center gap-5 relative overflow-hidden bg-[#0c1322] border-[#1e2e4a]">
+      <BentoCard hover={false} brackets={true} className="p-5 sm:p-8 md:p-12 text-center flex flex-col items-center gap-5 relative overflow-hidden bg-[#0c1322] border-[#1e2e4a]">
         <div className="w-14 h-14 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-2xl text-[#39ff14] shadow-[0_0_20px_rgba(34,197,94,0.2)]">
           <i className="fa-solid fa-bullhorn"></i>
         </div>
@@ -38,7 +38,7 @@ export default function AnnouncementsPage() {
 
       {/* Filter Toolbar Bento */}
       <BentoCard hover={false} brackets={true} className="p-4 flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#0c1322] border-[#1e2e4a]">
-        <div className="flex items-center gap-2.5 font-mono text-xs text-[#cbd5e1]">
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 font-mono text-xs text-[#cbd5e1]">
           <StatusBadge label="BROADCAST PIPE ACTIVE" variant="neon" pulse={true} />
           <span className="text-[#94a3b8] font-medium">({announcements.length} Total Dispatches)</span>
         </div>
@@ -72,10 +72,10 @@ export default function AnnouncementsPage() {
             <BentoCard
               key={ann.id || idx}
               brackets={true}
-              className="p-7 md:p-8 flex flex-col gap-5 relative overflow-hidden shadow-xl bg-[#0c1322] border-[#1e2e4a]"
+              className="p-5 sm:p-7 md:p-8 flex flex-col gap-5 relative overflow-hidden shadow-xl bg-[#0c1322] border-[#1e2e4a]"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono border-b border-[#1e2e4a] pb-3.5">
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <span className="text-[#39ff14] font-semibold tracking-wider uppercase flex items-center gap-2 font-mono">
                     <i className="fa-solid fa-shield-halved text-xs"></i> [DISPATCH #{announcements.length - idx}]
                   </span>
@@ -90,7 +90,7 @@ export default function AnnouncementsPage() {
                 <ReactMarkdown>{ann.message}</ReactMarkdown>
               </div>
 
-              <div className="flex items-center justify-between text-xs font-mono text-[#94a3b8] border-t border-[#1e2e4a] pt-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#94a3b8] border-t border-[#1e2e4a] pt-3.5">
                 <span className="flex items-center gap-1.5 text-[#39ff14] uppercase font-medium">
                   <i className="fa-solid fa-circle-check"></i> SIGNATURE AUTHENTICATED
                 </span>
@@ -99,7 +99,7 @@ export default function AnnouncementsPage() {
             </BentoCard>
           ))
         ) : (
-          <BentoCard hover={false} brackets={true} className="p-12 items-center justify-center text-center gap-4 bg-[#0c1322] border-[#1e2e4a]">
+          <BentoCard hover={false} brackets={true} className="p-8 sm:p-12 items-center justify-center text-center gap-4 bg-[#0c1322] border-[#1e2e4a]">
             <i className="fa-solid fa-bullhorn text-[#64748b] text-2xl animate-pulse"></i>
             <div className="text-xs font-mono text-[#94a3b8] uppercase">
               No dispatches found matching "{search}"
@@ -109,7 +109,7 @@ export default function AnnouncementsPage() {
       </div>
 
       {/* Broadcast Sync Diagnostics Bento */}
-      <BentoCard hover={false} brackets={true} className="p-7 md:p-8 flex flex-col gap-6 shadow-xl bg-[#0c1322] border-[#1e2e4a]">
+      <BentoCard hover={false} brackets={true} className="p-5 sm:p-7 md:p-8 flex flex-col gap-6 shadow-xl bg-[#0c1322] border-[#1e2e4a]">
         <h2 className="text-sm md:text-base font-semibold uppercase tracking-wider text-[#f8fafc] flex items-center gap-2 font-mono">
           <span className="status-pulse"></span>
           <span>Real-Time Sync Protocol &amp; Verification</span>

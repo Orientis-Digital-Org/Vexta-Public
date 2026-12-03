@@ -5,10 +5,10 @@ import BentoCard from '../components/ui/BentoCard';
 
 export default function TermsPage() {
   return (
-    <div className="space-y-12 max-w-5xl mx-auto py-4">
+    <div className="space-y-8 sm:space-y-12 max-w-5xl mx-auto py-4">
       
       {/* Header */}
-      <BentoCard hover={false} brackets={true} className="text-center p-8 md:p-12 space-y-4 bg-[#0c1322] border-[#1e2e4a]">
+      <BentoCard hover={false} brackets={true} className="text-center p-5 sm:p-8 md:p-12 space-y-4 bg-[#0c1322] border-[#1e2e4a]">
         <div className="flex justify-center">
           <StatusBadge label="TERMS OF USE &amp; PROTOCOL AUP" variant="green" />
         </div>
@@ -23,7 +23,7 @@ export default function TermsPage() {
       </BentoCard>
 
       {/* Warning Callout Box */}
-      <BentoCard hover={false} brackets={true} className="bg-[#081a10] border-[#1b3d22] p-6 flex items-start gap-4">
+      <BentoCard hover={false} brackets={true} className="bg-[#081a10] border-[#1b3d22] p-4 sm:p-6 flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
         <div className="p-2.5 rounded-[2px] bg-[#0e2416] text-[#39ff14] flex-shrink-0 mt-0.5 border border-[#1b3d22]">
           <i className="fa-solid fa-triangle-exclamation text-base"></i>
         </div>
@@ -38,14 +38,14 @@ export default function TermsPage() {
       </BentoCard>
 
       {/* Main Legal Clauses */}
-      <BentoCard hover={false} brackets={true} className="bg-[#0c1322] border-[#1e2e4a] p-6 sm:p-10 space-y-8 font-sans text-xs sm:text-sm text-[#94a3b8] leading-relaxed">
+      <BentoCard hover={false} brackets={true} className="bg-[#0c1322] border-[#1e2e4a] p-5 sm:p-8 md:p-10 space-y-8 font-sans text-xs sm:text-sm text-[#94a3b8] leading-relaxed">
         
         <section className="space-y-3">
           <h2 className="font-mono text-sm font-semibold text-[#4ade80] uppercase tracking-wider flex items-center gap-2">
             <span>//</span> 1. ACCEPTANCE &amp; SCOPE
           </h2>
           <p>
-            By downloading, running, compiling, or accessing Vexta applications, relay bridges, or the gateway at <code className="font-mono text-[#4ade80] text-xs">vexta.orientis.digital</code>, you agree to these Terms of Service.
+            By downloading, running, compiling, or accessing Vexta applications, relay bridges, or the gateway at <code className="font-mono text-[#4ade80] text-xs break-words">vexta.orientis.digital</code>, you agree to these Terms of Service.
           </p>
         </section>
 
@@ -111,7 +111,7 @@ export default function TermsPage() {
           </p>
           <a
             href="mailto:orientisdigital.official@gmail.com"
-            className="text-[#39ff14] hover:underline inline-block font-mono"
+            className="text-[#39ff14] hover:underline inline-block font-mono break-all"
           >
             orientisdigital.official@gmail.com
           </a>

@@ -11,7 +11,7 @@ export default function DocsPage() {
   return (
     <div className="flex flex-col gap-8 py-4 max-w-5xl mx-auto w-full">
       {/* 1. Page Header & Tab Switcher */}
-      <BentoCard hover={false} brackets={true} className="p-8 md:p-10 flex flex-col items-center text-center gap-6 border-[#1e2e4a] bg-[#0c1322]">
+      <BentoCard hover={false} brackets={true} className="p-5 sm:p-8 md:p-10 flex flex-col items-center text-center gap-6 border-[#1e2e4a] bg-[#0c1322]">
         <SectionHeader
           tag="HELP &amp; PROTOCOL OVERVIEW"
           title="How Vexta Works"
@@ -19,10 +19,10 @@ export default function DocsPage() {
         />
 
         {/* 3-Tab Switcher: User Guide | Security & Tech | Future Plans */}
-        <div className="flex flex-wrap items-center justify-center gap-2 p-1 bg-[#08101d] border border-[#1e2e4a] rounded-[2px] max-w-lg w-full mt-2 select-none">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2 p-1.5 bg-[#08101d] border border-[#1e2e4a] rounded-[2px] max-w-lg w-full mt-2 select-none">
           <button
             onClick={() => setActiveTab('guide')}
-            className={"flex-1 min-w-[130px] py-2 px-3 rounded-[2px] font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer " + (
+            className={"w-full py-2.5 sm:py-2 px-3 rounded-[2px] font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer " + (
               activeTab === 'guide'
                 ? 'bg-[#081a10] text-[#39ff14] border border-[#1b3d22] shadow-[0_0_12px_rgba(57,255,20,0.25)] font-semibold'
                 : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent'
@@ -34,7 +34,7 @@ export default function DocsPage() {
 
           <button
             onClick={() => setActiveTab('security')}
-            className={"flex-1 min-w-[130px] py-2 px-3 rounded-[2px] font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer " + (
+            className={"w-full py-2.5 sm:py-2 px-3 rounded-[2px] font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer " + (
               activeTab === 'security'
                 ? 'bg-[#081a10] text-[#39ff14] border border-[#1b3d22] shadow-[0_0_12px_rgba(57,255,20,0.25)] font-semibold'
                 : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent'
@@ -46,7 +46,7 @@ export default function DocsPage() {
 
           <button
             onClick={() => setActiveTab('plans')}
-            className={"flex-1 min-w-[130px] py-2 px-3 rounded-[2px] font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer " + (
+            className={"w-full py-2.5 sm:py-2 px-3 rounded-[2px] font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer " + (
               activeTab === 'plans'
                 ? 'bg-[#081a10] text-[#39ff14] border border-[#1b3d22] shadow-[0_0_12px_rgba(57,255,20,0.25)] font-semibold'
                 : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent'
@@ -65,10 +65,10 @@ export default function DocsPage() {
         {/* TAB 1: EVERYDAY USER GUIDE                                       */}
         {/* =============================================================== */}
         {activeTab === 'guide' && (
-          <BentoCard hover={false} brackets={true} className="p-7 md:p-12 flex flex-col gap-10 shadow-2xl leading-relaxed text-[#f8fafc] font-sans border-[#1e2e4a] bg-[#0c1322]">
+          <BentoCard hover={false} brackets={true} className="p-5 sm:p-7 md:p-12 flex flex-col gap-7 sm:gap-10 shadow-2xl leading-relaxed text-[#f8fafc] font-sans border-[#1e2e4a] bg-[#0c1322]">
             
             {/* Quick Overview */}
-            <div className="flex flex-col gap-4 border-b border-[#1e2e4a] pb-8">
+            <div className="flex flex-col gap-4 border-b border-[#1e2e4a] pb-6 sm:pb-8">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <StatusBadge label="QUICK START MANUAL" variant="green" />
                 <span className="text-xs font-mono text-[#94a3b8]">// SIMPLE SETUP IN UNDER 2 MINUTES</span>
@@ -82,9 +82,9 @@ export default function DocsPage() {
             </div>
 
             {/* Step 1: Download & Install */}
-            <div className="flex flex-col gap-4 bg-[#08101d] p-6 md:p-8 rounded-[2px] border border-[#1e2e4a]">
+            <div className="flex flex-col gap-4 bg-[#08101d] p-4 sm:p-6 md:p-8 rounded-[2px] border border-[#1e2e4a]">
               <div className="flex items-center gap-3">
-                <div className="w-7 h-7 rounded-[2px] bg-[#081a10] border border-[#1b3d22] text-[#39ff14] font-mono font-bold flex items-center justify-center text-xs">
+                <div className="w-7 h-7 rounded-[2px] bg-[#081a10] border border-[#1b3d22] text-[#39ff14] font-mono font-bold flex items-center justify-center text-xs shrink-0">
                   01
                 </div>
                 <h3 className="text-sm md:text-base font-semibold text-[#f8fafc] uppercase tracking-wider font-mono">
@@ -130,9 +130,9 @@ export default function DocsPage() {
             </div>
 
             {/* Step 2: Choose Username & Passcode */}
-            <div className="flex flex-col gap-4 bg-[#08101d] p-6 md:p-8 rounded-[2px] border border-[#1e2e4a]">
+            <div className="flex flex-col gap-4 bg-[#08101d] p-4 sm:p-6 md:p-8 rounded-[2px] border border-[#1e2e4a]">
               <div className="flex items-center gap-3">
-                <div className="w-7 h-7 rounded-[2px] bg-[#081a10] border border-[#1b3d22] text-[#39ff14] font-mono font-bold flex items-center justify-center text-xs">
+                <div className="w-7 h-7 rounded-[2px] bg-[#081a10] border border-[#1b3d22] text-[#39ff14] font-mono font-bold flex items-center justify-center text-xs shrink-0">
                   02
                 </div>
                 <h3 className="text-sm md:text-base font-semibold text-[#f8fafc] uppercase tracking-wider font-mono">
@@ -286,10 +286,10 @@ export default function DocsPage() {
         {/* TAB 2: TECHNICAL & SECURITY SPECIFICATION                        */}
         {/* =============================================================== */}
         {activeTab === 'security' && (
-          <BentoCard hover={false} brackets={true} className="p-7 md:p-12 flex flex-col gap-10 shadow-2xl leading-relaxed text-[#f8fafc] font-sans border-[#1e2e4a] bg-[#0c1322]">
+          <BentoCard hover={false} brackets={true} className="p-5 sm:p-7 md:p-12 flex flex-col gap-7 sm:gap-10 shadow-2xl leading-relaxed text-[#f8fafc] font-sans border-[#1e2e4a] bg-[#0c1322]">
             
             {/* Overview */}
-            <div className="flex flex-col gap-4 border-b border-[#1e2e4a] pb-8">
+            <div className="flex flex-col gap-4 border-b border-[#1e2e4a] pb-6 sm:pb-8">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <StatusBadge label="TECHNICAL SPECIFICATION" variant="green" />
                 <span className="text-xs font-mono text-[#94a3b8]">// ZERO-KNOWLEDGE CRYPTOGRAPHIC SUITE</span>
@@ -303,12 +303,12 @@ export default function DocsPage() {
             </div>
 
             {/* Spec 1: Identity & Key Agreement */}
-            <div className="flex flex-col gap-4 bg-[#08101d] p-6 md:p-8 rounded-[2px] border border-[#1e2e4a]">
+            <div className="flex flex-col gap-4 bg-[#08101d] p-4 sm:p-6 md:p-8 rounded-[2px] border border-[#1e2e4a]">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <h3 className="text-sm md:text-base font-semibold text-[#f8fafc] uppercase tracking-wider font-mono flex items-center gap-2">
                   <i className="fa-solid fa-key text-[#39ff14]"></i> Identity &amp; Key Agreement
                 </h3>
-                <span className="text-xs font-mono bg-[#081a10] text-[#39ff14] px-2.5 py-1 rounded-[2px] border border-[#1b3d22]">
+                <span className="text-[11px] sm:text-xs font-mono bg-[#081a10] text-[#39ff14] px-2.5 py-1 rounded-[2px] border border-[#1b3d22] max-w-full break-words">
                   Ed25519 + X25519 + ML-KEM-768
                 </span>
               </div>
@@ -323,12 +323,12 @@ export default function DocsPage() {
             </div>
 
             {/* Spec 2: Local Bedrock SQLite Storage */}
-            <div className="flex flex-col gap-4 bg-[#08101d] p-6 md:p-8 rounded-[2px] border border-[#1e2e4a]">
+            <div className="flex flex-col gap-4 bg-[#08101d] p-4 sm:p-6 md:p-8 rounded-[2px] border border-[#1e2e4a]">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <h3 className="text-sm md:text-base font-semibold text-[#f8fafc] uppercase tracking-wider font-mono flex items-center gap-2">
                   <i className="fa-solid fa-database text-[#39ff14]"></i> Bedrock Local Storage Engine
                 </h3>
-                <span className="text-xs font-mono bg-[#081a10] text-[#39ff14] px-2.5 py-1 rounded-[2px] border border-[#1b3d22]">
+                <span className="text-[11px] sm:text-xs font-mono bg-[#081a10] text-[#39ff14] px-2.5 py-1 rounded-[2px] border border-[#1b3d22] max-w-full break-words">
                   Encrypted SQLite (sqlite3mc) + IndexedDB
                 </span>
               </div>
@@ -336,19 +336,19 @@ export default function DocsPage() {
                 Where your data lives and how it is secured:
               </p>
               <ul className="list-disc list-inside text-xs md:text-sm text-[#cbd5e1] space-y-2">
-                <li><strong className="text-[#f8fafc]">Encrypted Local-First Database:</strong> Chats, contact rosters, and metadata live inside an encrypted native SQLite database (<code className="text-[#4ade80] font-mono">account_&lt;user&gt;.db</code>) powered by <code className="text-[#4ade80] font-mono">sqlite3mc</code> (ChaCha20-Poly1305) with <code className="text-[#4ade80] font-mono">secure_delete = ON</code>.</li>
+                <li><strong className="text-[#f8fafc]">Encrypted Local-First Database:</strong> Chats, contact rosters, and metadata live inside an encrypted native SQLite database (<code className="text-[#4ade80] font-mono break-words">account_&lt;user&gt;.db</code>) powered by <code className="text-[#4ade80] font-mono break-words">sqlite3mc</code> (ChaCha20-Poly1305) with <code className="text-[#4ade80] font-mono break-words">secure_delete = ON</code>.</li>
                 <li><strong className="text-[#f8fafc]">Argon2id Key Derivation (RFC 9106):</strong> Your master passcode derives separate vault and database keys using memory-hard Argon2id (64MB RAM parameters) and HKDF-SHA256, protecting against brute-force and GPU dictionary attacks.</li>
                 <li><strong className="text-[#f8fafc]">Defense-in-Depth Field Sealing:</strong> Sensitive vault records are additionally encrypted per-field with AES-256-GCM and row-bound AAD before writing to storage.</li>
               </ul>
             </div>
 
             {/* Spec 3: Relay Protocol & Blind Routing */}
-            <div className="flex flex-col gap-4 bg-[#08101d] p-6 md:p-8 rounded-[2px] border border-[#1e2e4a]">
+            <div className="flex flex-col gap-4 bg-[#08101d] p-4 sm:p-6 md:p-8 rounded-[2px] border border-[#1e2e4a]">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <h3 className="text-sm md:text-base font-semibold text-[#f8fafc] uppercase tracking-wider font-mono flex items-center gap-2">
                   <i className="fa-solid fa-route text-[#39ff14]"></i> Blind RAM Relay &amp; Network Defense
                 </h3>
-                <span className="text-xs font-mono bg-[#081a10] text-[#39ff14] px-2.5 py-1 rounded-[2px] border border-[#1b3d22]">
+                <span className="text-[11px] sm:text-xs font-mono bg-[#081a10] text-[#39ff14] px-2.5 py-1 rounded-[2px] border border-[#1b3d22] max-w-full break-words">
                   WebSockets + TOFU Pinning
                 </span>
               </div>
@@ -364,12 +364,12 @@ export default function DocsPage() {
             </div>
 
             {/* Spec 4: Tauri v2 Framework */}
-            <div className="flex flex-col gap-4 bg-[#08101d] p-6 md:p-8 rounded-[2px] border border-[#1e2e4a]">
+            <div className="flex flex-col gap-4 bg-[#08101d] p-4 sm:p-6 md:p-8 rounded-[2px] border border-[#1e2e4a]">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <h3 className="text-sm md:text-base font-semibold text-[#f8fafc] uppercase tracking-wider font-mono flex items-center gap-2">
                   <i className="fa-brands fa-rust text-[#39ff14]"></i> Native Tauri v2 Rust Architecture
                 </h3>
-                <span className="text-xs font-mono bg-[#081a10] text-[#39ff14] px-2.5 py-1 rounded-[2px] border border-[#1b3d22]">
+                <span className="text-[11px] sm:text-xs font-mono bg-[#081a10] text-[#39ff14] px-2.5 py-1 rounded-[2px] border border-[#1b3d22] max-w-full break-words">
                   Rust 2021 + React 19
                 </span>
               </div>
@@ -390,10 +390,10 @@ export default function DocsPage() {
         {/* TAB 3: FUTURE ROADMAP & PLANS                                    */}
         {/* =============================================================== */}
         {activeTab === 'plans' && (
-          <BentoCard hover={false} brackets={true} className="p-7 md:p-12 flex flex-col gap-10 shadow-2xl leading-relaxed text-[#f8fafc] font-sans border-[#1e2e4a] bg-[#0c1322]">
+          <BentoCard hover={false} brackets={true} className="p-5 sm:p-7 md:p-12 flex flex-col gap-7 sm:gap-10 shadow-2xl leading-relaxed text-[#f8fafc] font-sans border-[#1e2e4a] bg-[#0c1322]">
             
             {/* Header */}
-            <div className="flex flex-col gap-4 border-b border-[#1e2e4a] pb-8">
+            <div className="flex flex-col gap-4 border-b border-[#1e2e4a] pb-6 sm:pb-8">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <StatusBadge label="ENGINEERING ROADMAP" variant="green" />
                 <span className="text-xs font-mono text-[#4ade80]">// UPCOMING ARCHITECTURAL MILESTONES</span>
@@ -410,9 +410,9 @@ export default function DocsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               
               {/* Plan 1: LoRa / Meshtastic Off-Grid Radio */}
-              <div className="p-6 bg-[#08101d] border border-[#1b3d22] rounded-[2px] flex flex-col gap-3 relative overflow-hidden group">
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg">
+              <div className="p-4 sm:p-6 bg-[#08101d] border border-[#1b3d22] rounded-[2px] flex flex-col gap-3 relative overflow-hidden group">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg shrink-0">
                     <i className="fa-solid fa-tower-broadcast"></i>
                   </div>
                   <span className="text-[10px] font-mono text-[#39ff14] bg-[#081a10] px-2 py-0.5 rounded-[2px] border border-[#1b3d22] uppercase font-bold">
@@ -428,9 +428,9 @@ export default function DocsPage() {
               </div>
 
               {/* Plan 2: Encrypted File & Media Transfer */}
-              <div className="p-6 bg-[#08101d] border border-[#1e2e4a] rounded-[2px] flex flex-col gap-3 relative overflow-hidden group">
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg">
+              <div className="p-4 sm:p-6 bg-[#08101d] border border-[#1e2e4a] rounded-[2px] flex flex-col gap-3 relative overflow-hidden group">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg shrink-0">
                     <i className="fa-solid fa-file-arrow-up"></i>
                   </div>
                   <span className="text-[10px] font-mono text-[#4ade80] bg-[#081a10] px-2 py-0.5 rounded-[2px] border border-[#1e2e4a] uppercase">
@@ -446,9 +446,9 @@ export default function DocsPage() {
               </div>
 
               {/* Plan 3: Real-Time Voice & Video Calling */}
-              <div className="p-6 bg-[#08101d] border border-[#1e2e4a] rounded-[2px] flex flex-col gap-3 relative overflow-hidden group">
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg">
+              <div className="p-4 sm:p-6 bg-[#08101d] border border-[#1e2e4a] rounded-[2px] flex flex-col gap-3 relative overflow-hidden group">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg shrink-0">
                     <i className="fa-solid fa-phone-volume"></i>
                   </div>
                   <span className="text-[10px] font-mono text-[#4ade80] bg-[#081a10] px-2 py-0.5 rounded-[2px] border border-[#1e2e4a] uppercase">
@@ -464,9 +464,9 @@ export default function DocsPage() {
               </div>
 
               {/* Plan 4: Voice Messaging (Audio Notes) */}
-              <div className="p-6 bg-[#08101d] border border-[#1e2e4a] rounded-[2px] flex flex-col gap-3 relative overflow-hidden group">
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg">
+              <div className="p-4 sm:p-6 bg-[#08101d] border border-[#1e2e4a] rounded-[2px] flex flex-col gap-3 relative overflow-hidden group">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg shrink-0">
                     <i className="fa-solid fa-microphone"></i>
                   </div>
                   <span className="text-[10px] font-mono text-[#4ade80] bg-[#081a10] px-2 py-0.5 rounded-[2px] border border-[#1e2e4a] uppercase">
@@ -482,9 +482,9 @@ export default function DocsPage() {
               </div>
 
               {/* Plan 5: Multi-Transport Seamless Failover */}
-              <div className="p-6 bg-[#08101d] border border-[#1e2e4a] rounded-[2px] flex flex-col gap-3 relative overflow-hidden group">
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg">
+              <div className="p-4 sm:p-6 bg-[#08101d] border border-[#1e2e4a] rounded-[2px] flex flex-col gap-3 relative overflow-hidden group">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg shrink-0">
                     <i className="fa-solid fa-network-wired"></i>
                   </div>
                   <span className="text-[10px] font-mono text-[#4ade80] bg-[#081a10] px-2 py-0.5 rounded-[2px] border border-[#1e2e4a] uppercase">
@@ -500,9 +500,9 @@ export default function DocsPage() {
               </div>
 
               {/* Plan 6: Hardware Security Keys */}
-              <div className="p-6 bg-[#08101d] border border-[#1e2e4a] rounded-[2px] flex flex-col gap-3 relative overflow-hidden group">
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg">
+              <div className="p-4 sm:p-6 bg-[#08101d] border border-[#1e2e4a] rounded-[2px] flex flex-col gap-3 relative overflow-hidden group">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="w-10 h-10 rounded-[2px] bg-[#081a10] border border-[#1b3d22] flex items-center justify-center text-[#39ff14] text-lg shrink-0">
                     <i className="fa-solid fa-hard-drive"></i>
                   </div>
                   <span className="text-[10px] font-mono text-[#4ade80] bg-[#081a10] px-2 py-0.5 rounded-[2px] border border-[#1e2e4a] uppercase">
